@@ -104,6 +104,24 @@ Users see a generic message; the cause is in the log (``journalctl -u mcprack``)
 usually a wrong ``BW_CLIENTID``/``BW_CLIENTSECRET``/``BW_PASSWORD`` or an
 unreachable ``BW_SERVER``.
 
+``Vaultwarden is busy (lock wait exceeded ... s)``
+   Calls of ``bw`` run one at a time. When a client connects, it opens all of its
+   servers at once, and the last requests in the queue give up after
+   ``BW_LOCK_TIMEOUT``. The client reports a timeout or a 502. Count the failures:
+
+   .. code-block:: bash
+
+      journalctl -u mcprack --since -1h | grep -c "Vaultwarden is busy"
+
+   Then:
+
+   - Raise ``BW_ENV_CACHE_TTL`` (e.g. ``3600``) so that fewer requests need ``bw``.
+   - Check that the service is not at its memory limit
+     (:ref:`install-resource-limits`). Memory reclaim makes every ``bw`` call
+     slower.
+   - Keep ``BW_ENV_CACHE_STALE_GRACE`` above ``0`` so that a busy Vaultwarden
+     falls back to the last known credentials instead of failing.
+
 Audit verification fails
 ------------------------
 

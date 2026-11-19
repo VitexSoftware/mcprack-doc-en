@@ -81,6 +81,74 @@ The package asks ``dbconfig-common`` which engine to use: SQLite (the default, i
 
    sudo mcprack db upgrade
 
+.. _install-resource-limits:
+
+Resource limits
+---------------
+
+The ``mcprack`` systemd unit caps the whole service cgroup: the web application
+**and every MCP server process it starts**. The package ships these defaults:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Setting
+     - Default
+     - Meaning
+   * - ``MemoryMax``
+     - ``4G``
+     - RAM for the service and all MCP server processes together
+   * - ``TasksMax``
+     - ``2048``
+     - Processes and threads
+   * - ``CPUQuota``
+     - ``400%``
+     - Four CPU cores
+   * - ``LimitNOFILE``
+     - ``16384``
+     - Open files and sockets per process
+
+Each user's selected server runs as its own relay process plus the server itself,
+about 150–200 MB together, and every call of the Bitwarden CLI (``bw``) adds about
+180 MB while it runs. Estimate the memory you need as:
+
+.. code-block:: text
+
+   MemoryMax ≈ 1 GB + 200 MB × users × selected servers in use at the same time
+
+For example, two users with 15 servers each need about 7 GB. Leave room for the
+database and the rest of the host: a limit close to the host's total RAM no longer
+protects anything.
+
+A service that sits at its limit is slowed down by memory reclaim long before a
+process is killed. ``bw`` then gets slow and clients report ``Vaultwarden is busy``
+(:doc:`reference/troubleshooting`). Check the current usage and how often the
+limit was hit:
+
+.. code-block:: bash
+
+   systemctl status mcprack | grep Memory
+   cat /sys/fs/cgroup/system.slice/mcprack.service/memory.events
+
+Raise a limit with a drop-in, never by editing the packaged unit, which an
+upgrade overwrites:
+
+.. code-block:: bash
+
+   sudo systemctl edit mcprack
+
+.. code-block:: ini
+
+   [Service]
+   MemoryMax=7G
+
+To apply the new limit immediately, without a restart:
+
+.. code-block:: bash
+
+   sudo systemctl set-property --runtime mcprack MemoryMax=7G
+
 Upgrading from 1.6.x
 --------------------
 

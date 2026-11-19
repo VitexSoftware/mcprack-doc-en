@@ -157,7 +157,13 @@ Secrets
    * - ``BW_BIN``
      - (``/usr/bin/bw``)
    * - ``BW_COMMAND_TIMEOUT``, ``BW_LOCK_TIMEOUT``, ``BW_ENV_CACHE_TTL``
-     - (``12``, ``20``, ``60``) seconds
+     - (``12``, ``20``, ``60``) seconds. Saving a secret in mcprack clears its
+       cache entry, so a long ``BW_ENV_CACHE_TTL`` (e.g. ``3600``) is safe and
+       saves ``bw`` calls.
+   * - ``BW_ENV_CACHE_STALE_GRACE``
+     - (``86400``) seconds. When Vaultwarden cannot be asked (lock wait exceeded,
+       ``bw`` timed out, server down), credentials that expired at most this long
+       ago are still used instead of failing the request. ``0`` turns this off.
 
 Audit and monitoring
 --------------------
