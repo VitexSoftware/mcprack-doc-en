@@ -24,9 +24,10 @@ Connecting other clients
 Download
 --------
 
-Each client configuration has one ``mcprack`` entry whose URL is the user's
-aggregate endpoint. It exposes only that user's enabled, permitted and selected
-servers.
+By default each client configuration has one ``mcprack`` entry whose URL is the
+user's aggregate endpoint. It exposes only that user's enabled, permitted and
+selected servers. Use ``?mode=servers`` or ``--per-server`` when you want one
+entry (and relay URL) per selected server instead.
 
 From the catalog use *Download Config* or *View & Copy*, or:
 
@@ -34,7 +35,10 @@ From the catalog use *Download Config* or *View & Copy*, or:
 
    curl -H "Authorization: Bearer $TOKEN" \
         https://mcprack.example.com/api/v1/me/config/cursor
+   curl -H "Authorization: Bearer $TOKEN" \
+        'https://mcprack.example.com/api/v1/me/config/cursor?mode=servers'
    sudo mcprack user config download alice vscode --out mcp.json
+   sudo mcprack user config download alice vscode --per-server --out mcp.json
 
 ``user config download`` creates the file with mode ``0600``.
 

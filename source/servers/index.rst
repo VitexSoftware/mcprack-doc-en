@@ -22,6 +22,9 @@ the server appears in the catalog; remove it and the entry disappears
    * - :doc:`mcp-server-cc-token-saver <cc-token-saver>`
      - ``mcprack-mcp-server-cc-token-saver``
      - Local-LLM delegation (9 tools)
+   * - :doc:`mcp-server-cnb-cache <cnb-cache>`
+     - ``mcprack-mcp-server-cnb-cache``
+     - Czech National Bank rates via cnb-cache (read-only)
    * - :doc:`mcp-server-coinbase <coinbase>`
      - ``mcprack-mcp-server-coinbase``
      - Coinbase Advanced Trade API
@@ -31,12 +34,18 @@ the server appears in the catalog; remove it and the entry disappears
    * - :doc:`mcp-server-email <email>`
      - ``mcprack-mcp-server-email``
      - IMAP/SMTP email
+   * - :doc:`mcp-server-facebook <facebook>`
+     - ``mcprack-mcp-server-facebook``
+     - Facebook Page posts and comments (40 tools)
    * - :doc:`mcp-server-filesystem <filesystem>`
      - ``mcprack-mcp-server-filesystem``
      - Linux filesystem operations (10 tools)
    * - :doc:`mcp-server-googleoffice <googleoffice>`
      - ``mcprack-mcp-server-googleoffice``
      - Google Workspace
+   * - :doc:`mcp-server-grafana <grafana>`
+     - ``mcprack-mcp-server-grafana``
+     - Grafana dashboards, queries and alerting
    * - :doc:`mcp-server-graylog <graylog>`
      - ``mcprack-mcp-server-graylog``
      - Graylog log management (bridge to built-in MCP, or 5 read-only REST tools)
@@ -46,6 +55,9 @@ the server appears in the catalog; remove it and the entry disappears
    * - :doc:`mcp-server-invokeai <invokeai>`
      - ``mcprack-mcp-server-invokeai``
      - InvokeAI image generation (5 tools)
+   * - :doc:`mcp-server-ipex <ipex>`
+     - ``mcprack-mcp-server-ipex``
+     - IPEX B2B VoIP/mobile API
    * - :doc:`mcp-server-librenms <librenms>`
      - ``mcprack-mcp-server-librenms``
      - LibreNMS network monitoring (113 tools)
@@ -70,21 +82,36 @@ the server appears in the catalog; remove it and the entry disappears
    * - :doc:`mcp-server-nextcloud <nextcloud>`
      - ``mcprack-mcp-server-nextcloud``
      - Nextcloud groupware
+   * - :doc:`mcp-server-ollama <ollama>`
+     - ``mcprack-mcp-server-ollama``
+     - Local Ollama models as tools
    * - :doc:`mcp-server-patreon <patreon>`
      - ``mcprack-mcp-server-patreon``
      - Patreon creator data
+   * - :doc:`mcp-server-pohoda <pohoda>`
+     - ``mcprack-mcp-server-pohoda``
+     - Stormware Pohoda via mServer
    * - :doc:`mcp-server-raynet <raynet>`
      - ``mcprack-mcp-server-raynet``
      - Raynet CRM (59 tools)
    * - :doc:`mcp-server-redmine <redmine>`
      - ``mcprack-mcp-server-redmine``
      - Redmine project management (79 tools)
+   * - :doc:`mcp-server-relate <relate>`
+     - ``mcprack-mcp-server-relate``
+     - Relate Cypher graph database
    * - :doc:`mcp-server-semaphore <semaphore>`
      - ``mcprack-mcp-server-semaphore``
      - Semaphore UI (Ansible automation; 37 tools)
+   * - :doc:`mcp-server-snipeit <snipeit>`
+     - ``mcprack-mcp-server-snipeit``
+     - Snipe-IT asset management (~40 tools)
    * - :doc:`mcp-server-subreg <subreg>`
      - ``mcprack-mcp-server-subreg``
      - Subreg.cz domain registrar (21 tools)
+   * - :doc:`mcp-server-twitter <twitter>`
+     - ``mcprack-mcp-server-twitter``
+     - X (Twitter) API v2 (24 tools)
    * - :doc:`mcp-server-wakatime <wakatime>`
      - ``mcprack-mcp-server-wakatime``
      - WakaTime summaries (2 tools)

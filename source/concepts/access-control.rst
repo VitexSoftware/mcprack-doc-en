@@ -75,3 +75,8 @@ Administrators
 Administrators can use the admin area and the admin REST API. They need a second
 factor (:doc:`../security/two-factor`) and must confirm the password again before
 the most dangerous actions (:doc:`../security/reauthentication`).
+
+For MCP catalog access, an administrator may use every **enabled** server without
+an explicit allow row — a server registered after their ACL was written would
+otherwise be unreachable, because administrators cannot submit access requests.
+An explicit **deny** row still wins. Non-administrators keep the rules above.

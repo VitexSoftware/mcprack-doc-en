@@ -17,12 +17,14 @@ and request access from an administrator. Clients never start a local process
 and never see a backend credential: they talk to a per-user FastMCP composition
 endpoint on the mcprack server.
 
-**Version 1.8.0** adds a per-user FastMCP composition endpoint, aggregate client
-configurations, server subscription requests and a separate server discovery
-page. It also includes two-factor authentication (required for administrators),
-fresh re-authentication for dangerous administrator actions, a tamper-evident
-audit mirror, command and URL policies, classified start-up diagnostics,
-``mcprack user config verify`` and a secret-free Claude Code configuration format.
+**Version 1.8** centres on a per-user FastMCP composition endpoint and aggregate
+client configurations, with an optional per-server config mode
+(``?mode=servers`` / ``--per-server``), server subscription requests and a
+separate discovery page. It also includes two-factor authentication (required for
+administrators), fresh re-authentication for dangerous administrator actions, a
+tamper-evident audit mirror, command and URL policies, classified start-up
+diagnostics, ``mcprack user config verify`` and a secret-free Claude Code
+configuration format.
 
 Key Features
 ------------
@@ -31,8 +33,10 @@ Key Features
   Claude Code, Cursor and VS Code / GitHub Copilot.
 - **One aggregate endpoint**: the per-user FastMCP composition exposes tools,
   resources and prompts from subscribed servers under stable namespaces.
+  Download ``?mode=servers`` when you prefer one relay URL per selected server.
 - **Per-server access**: users browse the registry, request denied access, and
   can copy an individual relay URL from a permitted server's detail card.
+  Administrators may use every enabled server unless explicitly denied.
 - **Credentials stay on the server**: shared credentials live in Vaultwarden or in
   an encrypted local store, and are injected when a request arrives. Users can
   override individual values for themselves.
@@ -145,14 +149,18 @@ Contents
    servers/abraflexi
    servers/adb
    servers/cc-token-saver
+   servers/cnb-cache
    servers/coinbase
    servers/datovka
    servers/email
+   servers/facebook
    servers/filesystem
    servers/googleoffice
+   servers/grafana
    servers/graylog
    servers/groupoffice
    servers/invokeai
+   servers/ipex
    servers/librenms
    servers/linkedin
    servers/magento
@@ -161,11 +169,16 @@ Contents
    servers/multiflexi
    servers/netbox
    servers/nextcloud
+   servers/ollama
    servers/patreon
+   servers/pohoda
    servers/raynet
    servers/redmine
+   servers/relate
    servers/semaphore
+   servers/snipeit
    servers/subreg
+   servers/twitter
    servers/wakatime
    servers/warden
    servers/wazuh

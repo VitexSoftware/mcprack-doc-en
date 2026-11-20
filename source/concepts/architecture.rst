@@ -75,6 +75,9 @@ Limits
 - A buffered (non-streaming) backend answer may be at most 16 MiB.
 - At most three MCP servers start at the same time in one worker process; others
   wait up to ten seconds (``MCP_COLD_START_CONCURRENCY``, ``MCP_COLD_START_WAIT``).
+- Inside the aggregate, each backend has its own timeout
+  (``MCPRACK_COMPOSITION_BACKEND_TIMEOUT``, default 10 seconds) so one hung server
+  cannot stall ``tools/list`` for the whole composition.
 - Server-sent-event answers are streamed without buffering
   (``X-Accel-Buffering: no``). The standalone ``GET`` stream of Streamable HTTP is
   answered ``405`` for stdio-implemented and Streamable HTTP servers; clients use

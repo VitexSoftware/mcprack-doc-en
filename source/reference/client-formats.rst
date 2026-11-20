@@ -2,8 +2,10 @@ Client configuration formats
 ============================
 
 ``GET /api/v1/me/config/{client}``, ``/download/{client}`` and ``/view/{client}``
-render one aggregate MCP endpoint in the format of each client. The endpoint
-exposes the user's enabled, permitted and selected servers under namespaces.
+render a client configuration. By default they emit one aggregate MCP endpoint
+named ``mcprack`` that exposes the user's enabled, permitted and selected
+servers under namespaces. Add ``?mode=servers`` (or CLI ``--per-server``) to
+list one relay URL per selected server instead.
 
 .. list-table::
    :header-rows: 1
@@ -30,11 +32,24 @@ exposes the user's enabled, permitted and selected servers under namespaces.
      - ``servers``
      - Signed token in the URL path
 
-The generated entry is named ``mcprack``. For example:
+Aggregate example (default):
 
 .. code-block:: json
 
   { "type": "http", "url": "https://mcprack.example.com/proxy/mcp/aggregate/<token>" }
+
+Per-server example (``?mode=servers``):
+
+.. code-block:: json
+
+  {
+    "mcpServers": {
+      "zabbix": {
+        "type": "http",
+        "url": "https://mcprack.example.com/proxy/mcp/<token>/<server_id>"
+      }
+    }
+  }
 
 mcprack always renders a server as a network entry with its relay URL, whatever the
 backend's real transport is: clients never receive a command to run. (A local

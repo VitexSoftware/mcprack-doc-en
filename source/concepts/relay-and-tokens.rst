@@ -1,11 +1,16 @@
 Aggregate endpoint and individual relays
 ========================================
 
-Generated client configurations contain one per-user FastMCP composition URL.
-It exposes tools, resources and prompts from the user's currently selected,
-enabled and permitted servers. Components are namespaced by server name. Each
-server also has an individual relay URL, shown on its detail card when the user
-may access and has selected it.
+By default, generated client configurations contain one per-user FastMCP
+composition URL. It exposes tools, resources and prompts from the user's
+currently selected, enabled and permitted servers. Components are namespaced by
+server name.
+
+Pass ``?mode=servers`` on ``/download/<client>``, ``/view/<client>`` and
+``GET /api/v1/me/config/{client}``, or ``--per-server`` on
+``mcprack user config show|download``, to emit one relay URL per selected
+server instead. Each server also has an individual relay URL on its detail card
+when the user may access and has selected it.
 
 Aggregate path token (default)
 ------------------------------

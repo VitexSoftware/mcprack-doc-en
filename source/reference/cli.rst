@@ -74,8 +74,10 @@ Users
    * - ``user override list|set|reset``
      - Individual credential values (:doc:`../concepts/access-control`)
    * - ``user config show|download|verify USER [CLIENT]``
-     - Print, save (mode ``0600``) or verify the generated configuration
-       (:doc:`../howto/verify-config`)
+     - Print, save (mode ``0600``) or verify the generated configuration.
+       ``show`` and ``download`` accept ``--per-server`` for one URL per selected
+       server instead of the aggregate (:doc:`../howto/verify-config`,
+       :doc:`client-formats`)
 
 Templates
 ---------
