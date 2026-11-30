@@ -35,7 +35,9 @@ when ``CLINE_DIR`` is set) and are created ``0600``:
    The advertised LLM (for example ``openai-compatible`` at
    ``http://10.11.182.105:8080/v1``), in the same shape ``cline auth`` writes.
    It becomes Cline's default provider with ``--set-default``, or when Cline has
-   no default yet. Other providers are left alone.
+   no default yet. Other providers are left alone. Once Cline has an address
+   for that provider, a plain (timer) sync does not switch it to a different
+   one — it warns; ``sync --set-default`` accepts the new address.
 
 ``models.json``
    The model's context window, when mcprack advertises one.
