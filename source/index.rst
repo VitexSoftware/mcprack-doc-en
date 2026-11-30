@@ -61,7 +61,8 @@ Related projects
      - The web application, REST API and ``mcprack`` command line tool
    * - `mcprack-client <https://github.com/VitexSoftware/mcprack-client>`_
      - Shared library of the sync tools
-   * - `mcprack-sync-claude <https://github.com/VitexSoftware/mcprack-sync-claude>`_,
+   * - `mcprack-sync-cline <https://github.com/VitexSoftware/mcprack-sync-cline>`_,
+       `mcprack-sync-claude <https://github.com/VitexSoftware/mcprack-sync-claude>`_,
        `-cursor <https://github.com/VitexSoftware/mcprack-sync-cursor>`_,
        `-vscode <https://github.com/VitexSoftware/mcprack-sync-vscode>`_
      - Keep a client's MCP configuration in sync with mcprack
@@ -76,7 +77,8 @@ Getting Started
 
 1. :doc:`quickstart` — a running instance and a first server in ten minutes
 2. :doc:`install` — installation, the files mcprack uses, upgrading
-3. :doc:`howto/connect-claude-code` — connect Claude Code
+3. :doc:`clients/sync-cline` — connect the recommended agent, Cline CLI, with the local LLM
+4. :doc:`howto/connect-claude-code` — connect Claude Code
 
 Contents
 --------
@@ -130,6 +132,7 @@ Contents
    :caption: Client Tools
 
    clients/mcprack-client
+   clients/sync-cline
    clients/sync-claude
    clients/sync-cursor
    clients/sync-vscode
