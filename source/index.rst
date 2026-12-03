@@ -45,6 +45,8 @@ Key Features
 - **Security for the open internet**: LDAP or local accounts, two-factor
   authentication, login throttling, CSRF and session revocation, a command and
   URL destination policy, an audit trail with an HMAC-signed mirror.
+- **Compliance**: documented personal data and retention for GDPR, an SBOM
+  procedure and notes on the Cyber Resilience Act.
 - **Operations**: Debian packages, a systemd unit, an Apache vhost, Zabbix
   monitoring endpoint, OpenTelemetry, an Ansible collection.
 
@@ -127,6 +129,14 @@ Contents
    security/policies
    security/audit-mirror
    security/internet-checklist
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Compliance
+
+   compliance/gdpr
+   compliance/sbom
+   compliance/cra
 
 .. toctree::
    :maxdepth: 2
