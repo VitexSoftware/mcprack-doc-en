@@ -64,3 +64,59 @@ The stand-alone probe
    mcprack-mcp-probe --call list_dir --args '{"path": "."}' URL
 
 ``--bearer`` reads the token from ``MCPRACK_TOKEN`` (never from the command line).
+
+.. _verify-with-curl:
+
+Checking by hand with curl
+--------------------------
+
+On a machine without the mcprack tools you can run the same exchange with
+``curl``. A ``tools/list`` on its own is refused: the aggregate needs the session
+that ``initialize`` opens. ``MCPRACK_TOKEN`` is a token with the scope
+``proxy:access``, or an OAuth access token.
+
+.. code-block:: bash
+
+   URL=https://mcprack.example.com/proxy/mcp/aggregate
+   H=(-H 'Content-Type: application/json'
+      -H 'Accept: application/json, text/event-stream'
+      -H "Authorization: Bearer $MCPRACK_TOKEN")
+
+   # 1. initialize; keep the session identifier from the response headers
+   SID=$(curl -sS -D - -o /dev/null -X POST "$URL" "${H[@]}" \
+     -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}' \
+     | tr -d '\r' | awk 'tolower($1) == "mcp-session-id:" {print $2}')
+   H+=(-H "Mcp-Session-Id: $SID" -H 'Mcp-Protocol-Version: 2025-06-18')
+
+   # 2. notifications/initialized (answers with an empty body)
+   curl -sS -X POST "$URL" "${H[@]}" \
+     -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+
+   # 3. tools/list
+   curl -sS -w '\nHTTP %{http_code}\n' -X POST "$URL" "${H[@]}" \
+     -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+
+The answer can be an event stream; the JSON is then on the ``data:`` line. If
+``SID`` is empty, repeat step 1 with ``-i`` instead of ``-D - -o /dev/null`` to see
+the error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Answer
+     - Meaning
+   * - ``400`` "Missing session ID"
+     - ``initialize`` failed or ``Mcp-Session-Id`` was not sent
+   * - ``401``
+     - The token is missing, expired, revoked or lacks the scope
+   * - ``403``
+     - The user has no server that is selected, enabled and permitted
+   * - ``200`` with ``"tools":[]``
+     - No server contributed a tool (:ref:`troubleshooting-no-tools`)
+
+.. note::
+
+   ``curl`` gets the token as a command-line argument, so other users of the
+   machine can see it in the process list. On a shared machine use
+   ``mcprack-mcp-probe --bearer``.

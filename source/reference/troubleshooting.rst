@@ -14,6 +14,8 @@ First steps
 The last command probes mcprack without the reverse proxy. If it works and the same
 without ``--base-url`` does not, the problem is in the proxy or TLS.
 
+Without the mcprack tools, use :ref:`curl <verify-with-curl>`.
+
 The service does not start
 --------------------------
 
@@ -47,6 +49,41 @@ A client reports 401
        disabled, or the key was rotated without ``SECRET_KEY_FALLBACKS``
    * - Claude Code shows the variable empty
      - The variable must be exported in the environment Claude Code is started from
+
+.. _troubleshooting-no-tools:
+
+A client is connected but shows no tools
+----------------------------------------
+
+The aggregate leaves out every server that fails or does not answer within
+10 seconds. If all of them fail, the answer is a valid, empty list. The aggregate
+process keeps no log of its own, so check the servers one by one:
+
+1. Check each server through its individual relay, and then directly:
+
+   .. code-block:: bash
+
+      sudo mcprack user config verify USER --server NAME
+      sudo mcprack server test NAME --timeout 30
+
+2. If the servers work, repeat ``tools/list`` (:ref:`verify-with-curl`). Tools that
+   appear on a later attempt point to a cold start: a server may take longer to
+   start than the aggregate waits.
+3. Check that the mcprack host reaches its own public address. The aggregate
+   connects to the servers through relay URLs built from ``PUBLIC_BASE_URL``, so
+   DNS, hairpin NAT, a firewall or an untrusted certificate can break all of them:
+
+   .. code-block:: bash
+
+      curl -sS -o /dev/null -w '%{http_code}\n' https://mcprack.example.com/login
+
+4. Check that the client signed in as the user you expect. Another account has
+   another selection of servers. (A user without any usable server gets ``403``,
+   not an empty list.)
+5. Reconnect the client after the repair; it may have kept the empty list.
+
+The caller's token is not forwarded to the servers
+(:doc:`../concepts/relay-and-tokens`).
 
 A client reports 502 with a message
 -----------------------------------
