@@ -111,6 +111,7 @@ Contents
    howto/grant-access
    howto/connect-claude-code
    howto/connect-other-clients
+   howto/connect-multiflexi-llm
    howto/web-chat
    howto/enable-oauth
    howto/verify-config

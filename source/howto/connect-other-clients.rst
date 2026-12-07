@@ -47,6 +47,12 @@ From the catalog use *Download Config* or *View & Copy*, or:
   The ``claude``, ``cursor``, ``copilot`` and ``vscode`` formats carry a signed
   user token in the aggregate URL. The file is a credential: do not commit it.
 
+MultiFlexi jobs
+---------------
+
+The MultiFlexi **MCPRack LLM Agent** application uses the aggregate URL without
+a configuration file. See :doc:`connect-multiflexi-llm`.
+
 Keep it in sync
 ---------------
 
