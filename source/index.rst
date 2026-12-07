@@ -17,8 +17,11 @@ and request access from an administrator. Clients never start a local process
 and never see a backend credential: they talk to a per-user FastMCP composition
 endpoint on the mcprack server.
 
-**Version 1.8** centres on a per-user FastMCP composition endpoint and aggregate
-client configurations, with an optional per-server config mode
+**Version 1.9** adds an authenticated MCP management endpoint for AI agents. An
+agent can manage the signed-in user's subscriptions and personal server
+configuration, while administrators additionally receive catalog, user and
+access-management tools. It also centres on a per-user FastMCP composition
+endpoint and aggregate client configurations, with an optional per-server config mode
 (``?mode=servers`` / ``--per-server``), server subscription requests and a
 separate discovery page. It also includes two-factor authentication (required for
 administrators), fresh re-authentication for dangerous administrator actions, a
@@ -42,6 +45,9 @@ Key Features
   override individual values for themselves.
 - **Access control**: per-user server permissions, configuration templates,
   personal API tokens with scopes, optional MCP OAuth for clients such as Claude.
+- **AI-agent management**: a selectable ``mcprack-management`` catalog server
+  exposes self-service and administrative operations inside the user's aggregate
+  endpoint, within the account role.
 - **Security for the open internet**: LDAP or local accounts, two-factor
   authentication, login throttling, CSRF and session revocation, a command and
   URL destination policy, an audit trail with an HMAC-signed mirror.
@@ -81,6 +87,7 @@ Getting Started
 2. :doc:`install` — installation, the files mcprack uses, upgrading
 3. :doc:`clients/sync-cline` — connect the recommended agent, Cline CLI, with the local LLM
 4. :doc:`howto/connect-claude-code` — connect Claude Code
+5. :doc:`howto/manage-with-ai-agent` — let an AI agent manage mcprack
 
 Contents
 --------
@@ -114,6 +121,7 @@ Contents
    howto/connect-multiflexi-llm
    howto/web-chat
    howto/enable-oauth
+   howto/manage-with-ai-agent
    howto/verify-config
    howto/change-listen-address
    howto/rotate-secret-key

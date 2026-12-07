@@ -130,8 +130,6 @@ Servers, processes and policies
      - (``15``) Seconds a freshly started process has to answer ``initialize``
    * - ``MCP_COLD_START_CONCURRENCY``, ``MCP_COLD_START_WAIT``
      - (``3``, ``10``) Servers starting at once per worker; seconds to wait for a slot
-   * - ``MCPRACK_COMPOSITION_BACKEND_TIMEOUT``
-     - (``10``) Seconds each backend may take inside the aggregate composition
    * - ``MCP_CHILD_ENV_ALLOW``
      - Extra variable names a started process may inherit (secrets are never allowed)
    * - ``ALLOWED_COMMAND_DIRS``

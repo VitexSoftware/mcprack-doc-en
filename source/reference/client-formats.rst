@@ -7,6 +7,12 @@ named ``mcprack`` that exposes the user's enabled, permitted and selected
 servers under namespaces. Add ``?mode=servers`` (or CLI ``--per-server``) to
 list one relay URL per selected server instead.
 
+When OAuth is enabled, mcprack registers ``mcprack-management`` as a catalog
+server. If the administrator permits it and the user selects it, the aggregate
+mounts its tools under that namespace. It is not added as a separate URL to
+every generated configuration; the ordinary aggregate URL remains the only
+entry needed by the client.
+
 .. list-table::
    :header-rows: 1
    :widths: 16 20 24 40

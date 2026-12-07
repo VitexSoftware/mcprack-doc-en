@@ -64,6 +64,32 @@ Without a credential the aggregate route answers ``401`` with
 ``WWW-Authenticate: Bearer``. With OAuth enabled, Protected Resource Metadata is
 available at ``/.well-known/oauth-protected-resource/proxy/mcp/aggregate``.
 
+Management endpoint
+-------------------
+
+With OAuth enabled, AI clients can use:
+
+.. code-block:: text
+
+  https://mcprack.example.com/mcp/management
+   Authorization: Bearer <OAuth management token>
+
+This is a control-plane MCP endpoint. It does not expose tools from the
+selected MCP servers; its tools manage mcprack itself. Metadata is available at
+``/.well-known/oauth-protected-resource/mcp/management``. Browser session
+cookies are intentionally not accepted.
+
+The management scopes are:
+
+- ``mcprack:read`` for the profile, catalog and generated configuration;
+- ``mcprack:manage`` for subscriptions and personal configuration;
+- ``mcprack:admin:read`` for read-only administrator operations;
+- ``mcprack:admin:write`` for administrator mutations.
+
+OAuth scopes never grant administrator status. The authenticated account must
+already be an administrator before the corresponding tools appear. See
+:doc:`../howto/manage-with-ai-agent`.
+
 API tokens
 ----------
 
@@ -96,6 +122,12 @@ never be more powerful or longer-lived than its creator.
      - Call the admin REST API (administrators only)
    * - ``*``, or no scope list
      - Unrestricted
+
+These personal token scopes also protect the management endpoint when the MCP
+client sends a fixed Bearer token instead of performing OAuth. Choose
+``servers:read``, ``selections:manage``, ``overrides:manage`` and ``config:read``
+for normal user control, and add the relevant ``admin:*`` scope only for an
+administrator.
 
 .. warning::
 

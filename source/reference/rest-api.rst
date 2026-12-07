@@ -41,9 +41,24 @@ Endpoints for users
    * - GET
      - ``/servers``
      - Servers visible to the user
+   * - GET
+     - ``/me/catalog``
+     - Every catalog entry with permission, selection, override and access-request state
+   * - GET
+     - ``/servers/{serverId}/configuration-schema``
+     - Permitted user configuration keys with type, default, choices and required/secret classification; which required keys are still missing
    * - GET, PUT
      - ``/me/selections``
      - The selected servers
+   * - POST, DELETE
+     - ``/me/selections/{serverId}``
+     - Idempotently subscribe / unsubscribe one permitted server
+   * - GET
+     - ``/me/access-requests``
+     - The user's access requests
+   * - POST
+     - ``/me/access-requests/{serverId}``
+     - Request access to a denied server
    * - GET, PUT, DELETE
      - ``/me/overrides/{serverId}``
      - Personal credential overrides (``?reveal=1`` returns the values)
@@ -102,10 +117,25 @@ Administrator endpoints
      - ``/admin/templates/{templateId}``
      - One template
    * - GET
+     - ``/admin/access-requests``
+     - Pending requests (or filter with ``?status=approved|denied|all``)
+   * - POST
+     - ``/admin/access-requests/{userId}/{serverId}/{decision}``
+     - ``approve`` or ``deny`` an access request
+   * - GET
      - ``/audit-log``
      - The audit trail (filterable)
 
 A token needs ``admin:read`` for GET and ``admin:write`` for everything else.
+
+Management MCP endpoint
+-----------------------
+
+``/mcp/management`` is an OAuth/Bearer-protected MCP endpoint, separate from
+``/proxy/mcp``. It exposes the operations above as annotated agent tools. It does
+not accept a browser session cookie. Tools are filtered by account role and token
+scope, and their mutations dispatch through the same REST handlers shown here.
+See :doc:`../howto/manage-with-ai-agent`.
 
 Example
 -------

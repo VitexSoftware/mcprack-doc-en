@@ -15,7 +15,8 @@ Components
     ACL, requests)      or encrypted local store)       (loopback)          network backends)
 
 - **The web application** serves the portal (``/``), the admin area (``/admin``),
-  the REST API (``/api/v1``) and the MCP relay (``/proxy/mcp``).
+  the REST API (``/api/v1``), the MCP relay (``/proxy/mcp``) and the authenticated
+  control endpoint (``/mcp/management``).
 - **The database** holds users, servers, permissions, selections, overrides,
   templates, API and OAuth tokens, login throttling state and the audit trail.
 - **The secret store** holds backend credentials, either in Vaultwarden (through
@@ -24,6 +25,10 @@ Components
   bound to ``127.0.0.1`` for the user. It mounts signed per-server relay URLs
   under stable namespaces and stops after 15 idle minutes. Each stdio backend
   still runs in its own per-user process.
+- **Management MCP endpoint**: a thin, Bearer-authenticated control surface maps
+  annotated tools to the existing REST handlers. It does not own separate
+  business logic or accept a browser cookie. The authenticated role and scopes
+  filter ``tools/list``, and every called tool rechecks those constraints.
 
 A request, step by step
 -----------------------
@@ -38,6 +43,11 @@ A request, step by step
 4. The per-server relay checks access again, resolves credentials, starts a
    per-user process for a ``command`` server or connects to a network ``url``.
 5. Requests and responses cross both relays with only MCP protocol headers.
+
+For management requests, an AI client connects to ``/mcp/management``, mcprack
+resolves the Bearer credential, and the selected tool dispatches to the matching
+``/api/v1`` route in-process. This keeps web, REST and agent operations on the
+same ACL, validation, audit and secret-storage paths.
 
 Failure handling
 ----------------
@@ -75,9 +85,9 @@ Limits
 - A buffered (non-streaming) backend answer may be at most 16 MiB.
 - At most three MCP servers start at the same time in one worker process; others
   wait up to ten seconds (``MCP_COLD_START_CONCURRENCY``, ``MCP_COLD_START_WAIT``).
-- Inside the aggregate, each backend has its own timeout
-  (``MCPRACK_COMPOSITION_BACKEND_TIMEOUT``, default 10 seconds) so one hung server
-  cannot stall ``tools/list`` for the whole composition.
+- Inside the aggregate, each backend has its own timeout of 10 seconds so one hung
+  server cannot stall ``tools/list`` for the whole composition. A server that fails
+  or does not answer in time is left out (:ref:`troubleshooting-no-tools`).
 - Server-sent-event answers are streamed without buffering
   (``X-Accel-Buffering: no``). The standalone ``GET`` stream of Streamable HTTP is
   answered ``405`` for stdio-implemented and Streamable HTTP servers; clients use

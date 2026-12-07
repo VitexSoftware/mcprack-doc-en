@@ -54,6 +54,11 @@ before they can use the admin area (:doc:`security/two-factor`).
 The exact commands for your servers are shown on the *View & Copy* page of the
 ``claude-code`` client. See :doc:`howto/connect-claude-code`.
 
+To let an AI agent manage mcprack itself, enable OAuth and add the
+``mcprack-management`` entry displayed on the overview page. The agent can then
+subscribe to servers and maintain your personal server configuration through
+the authenticated control endpoint. See :doc:`howto/manage-with-ai-agent`.
+
 4. Check it
 -----------
 

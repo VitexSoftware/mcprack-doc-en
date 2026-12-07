@@ -17,6 +17,26 @@ mcprack then serves the discovery documents (``/.well-known/oauth-protected-reso
 ``/.well-known/oauth-protected-resource/proxy/mcp/aggregate``. Individual server
 cards use ``/proxy/mcp/<server_id>``. Path-token URLs keep working.
 
+OAuth also protects the management endpoint ``/mcp/management``. Its protected
+resource metadata is at
+``/.well-known/oauth-protected-resource/mcp/management``. With OAuth enabled,
+mcprack also creates the built-in ``mcprack-management`` catalog server. It
+follows ordinary permission and selection rules and appears in the aggregate
+only after the user selects it. The authorization server advertises these
+additional scopes:
+
+- ``mcprack:read``;
+- ``mcprack:manage``;
+- ``mcprack:admin:read``;
+- ``mcprack:admin:write``.
+
+Clients that use only the regular relay continue to request ``mcp``. A control
+client requests the management scopes it needs. The account must still be an
+administrator before administrator tools are made available. Generated
+configurations do not include a separate management URL automatically. Select
+``mcprack-management`` in the catalog to expose its tools through the aggregate.
+See :doc:`manage-with-ai-agent`.
+
 Redirect policy
 ---------------
 
@@ -45,6 +65,23 @@ Tokens and limits
   ``OAUTH_REGISTER_RATE_LIMIT``. A coordinated flood from many addresses can still
   fill the client table; restrict ``/oauth/register`` at the reverse proxy if that
   matters.
-- Consent, client registration and token issue are audited.
+- Consent, client registration and token issue are audited. The consent page
+  explicitly identifies management-capable scopes.
 
 ``mcprack user revoke-tokens USER`` revokes OAuth tokens too.
+
+Connector says it "couldn't register"
+--------------------------------------
+
+A hosted client such as claude.ai keeps the client ID it registered. If the
+server no longer has that client (its owner was deleted, the database was
+reset, or the unused client was cleaned up after its tokens disappeared),
+refreshing fails and reconnecting can end with "Couldn't register with … sign-in
+service" without the client even calling ``/oauth/register``. Remove the
+connector and add it again with the same URL, leaving the OAuth client ID empty,
+so the client registers again from scratch.
+
+The audit log shows what happened: a refused token request is recorded as
+``oauth_token_issued`` with result ``error`` and the OAuth error code (e.g.
+``invalid_client``), and every client the cleanup removes is recorded as
+``oauth_client_removed`` with its name and redirect host.
