@@ -1,0 +1,187 @@
+LLM gateway: model choice, prices and usage
+===========================================
+
+The LLM gateway puts mcprack between the clients and the LLM server. Cline, the
+web chat, policy-agent and multiflexi-llm then call
+``https://mcprack.example.com/llm/v1`` (an OpenAI-compatible API) instead of
+``llama-server`` directly. The gateway:
+
+- offers **several models**; users pick one with the ``model`` field of a
+  request, only from the models you allow them,
+- writes every call to the **ledger** ``llm_usage``: tokens (cached ones
+  included), server time, client and **price**,
+- shows the prices to clients, so Cline displays an estimate of what a task
+  costs instead of ``$0.00``.
+
+The ledger is the basis for billing LLM services.
+
+How it works
+------------
+
+.. code-block:: text
+
+   Cline / chat / policy-agent / MultiFlexi
+        │  Authorization: Bearer <personal key, scope llm:access>
+        ▼
+   mcprack /llm/v1  ── model alias → id on the server, row in llm_usage
+        │  Authorization: Bearer <LLM_UPSTREAM_API_KEY>
+        ▼
+   llama-server (router mode, loads the model a request asks for)
+
+- The client sends a model **alias** (e.g. ``qwen3.5-27b``); the gateway
+  rewrites it to the id the LLM server knows and returns the alias in the answer.
+- For a stream the gateway forces ``stream_options.include_usage`` so that the
+  server reports the usage in the last chunk. When the client drops the stream,
+  the row gets status ``aborted`` with whatever the server reported so far.
+- Each row stores the prices valid at the time of the call; later price changes
+  do not rewrite history.
+- Cached prompt tokens (``prompt_tokens_details.cached_tokens``) are charged at
+  the ``cacheRead`` price.
+
+The LLM server in router mode
+-----------------------------
+
+``llama-server`` loads the model named in a request's ``model`` field when it
+runs with ``--models-preset``. Example ``/etc/llama-server/models.ini``:
+
+.. code-block:: ini
+
+   [qwen3.5-27b]
+   model = /var/lib/llm/Qwen_Qwen3.5-27B-Q5_K_M.gguf
+   ctx-size = 32768
+   cache-type-k = q8_0
+   cache-type-v = q8_0
+   flash-attn = on
+
+   [qwen3.5-9b]
+   model = /var/lib/llm/Qwen3.5-9B-Q6_K.gguf
+   ctx-size = 131072
+
+Run the server with the preset, keys and metrics, e.g. in
+``/etc/llama-server/<instance>.env``:
+
+.. code-block:: bash
+
+   LLAMA_ARGS="--host 0.0.0.0 --port 8080 --models-preset /etc/llama-server/models.ini \
+     --models-max 1 --models-autoload --api-key-file /etc/llama-server/keys \
+     --metrics -ngl 99 -np 1 --jinja"
+
+- ``--models-max 1``: one model on the GPUs at a time; switching takes tens of
+  seconds. Loading time is not billed but delays the answer, so allow users only
+  the models they need.
+- ``--api-key-file``: llama-server refuses requests without a key, so nobody
+  can bypass the gateway.
+
+Turning the gateway on
+----------------------
+
+In ``/etc/mcprack/env``:
+
+.. code-block:: bash
+
+   LLM_UPSTREAM_BASE_URL=http://llm.example.com:8080/v1
+   LLM_UPSTREAM_API_KEY_FILE=/etc/mcprack/llm-upstream.key
+   # or LLM_UPSTREAM_API_KEY=...
+   LLM_UPSTREAM_TIMEOUT=600
+
+Then offer the models:
+
+.. code-block:: bash
+
+   sudo mcprack db upgrade
+   sudo mcprack llm model add qwen3.5-27b --upstream qwen3.5-27b \
+     --name "Qwen3.5 27B" --context-window 32768 --default
+   sudo mcprack llm model add qwen3.5-9b --upstream qwen3.5-9b --context-window 131072
+   sudo mcprack llm model list
+
+An installation that so far offered only ``RECOMMENDED_LLM_MODEL`` takes that
+model over with ``sudo mcprack llm seed``.
+
+With the gateway on, ``GET /api/v1/me/agent`` returns the gateway address, the
+allowed models with their prices and, instead of a shared key,
+``api_key: null`` plus ``api_key_endpoint``. ``RECOMMENDED_LLM_API_KEY`` is no
+longer handed out.
+
+Who may use which model
+-----------------------
+
+A user without restrictions may use every enabled model. To restrict:
+
+.. code-block:: bash
+
+   sudo mcprack llm model grant alice qwen3.5-9b      # only this model
+   sudo mcprack llm model grant alice                 # all of them again
+   sudo mcprack llm model set qwen3-14b --disable     # offer it to nobody
+
+Keys
+----
+
+The gateway accepts a personal API token with the ``llm:access`` scope (or an
+unrestricted token). A client mints its own key with ``POST /api/v1/me/llm-key``
+(``{"client": "cline", "host": "pc1"}``); the calling token needs ``llm:access``
+or ``tokens:manage``. An older key of the same client and host is revoked. The
+key lives ``API_TOKEN_DEFAULT_EXPIRY_DAYS`` and never longer than the token
+that minted it.
+
+- **Cline**: ``mcprack-sync-cline`` mints and renews its key itself
+  (:doc:`../clients/sync-cline`). Add the ``llm:access`` scope to the sync token.
+- **policy-agent**: store the tenant's key in a file and set
+  ``llm: {base_url: https://mcprack.example.com/llm/v1, model: qwen3.5-27b,
+  api_key_file: /etc/policy-agent/secrets/<tenant>.llm-key}``.
+- **multiflexi-llm**: with ``MCPRACK_USE_RECOMMENDED_LLM=1`` it uses
+  ``MCPRACK_TOKEN`` directly (it needs ``llm:access``), see
+  :doc:`connect-multiflexi-llm`.
+
+The ledger names the client from the ``X-MCPRack-Client`` header, otherwise
+from the token name.
+
+Prices: cost-based
+------------------
+
+Prices are **USD per million tokens**, the unit Cline shows. Set them by hand
+(``mcprack llm model set qwen3.5-27b --price-input 0.6 --price-output 11
+--price-cache-read 0.06``) or compute them from your costs:
+
+.. code-block:: text
+
+   hourly cost [CZK] = power [kW] × price of 1 kWh + hardware price / (lifetime [h] × utilization)
+   input  [USD / 1M] = hourly cost / (prompt tokens per hour)    × (1 + margin) / USD rate
+   output [USD / 1M] = hourly cost / (generated tokens per hour) × (1 + margin) / USD rate
+   cacheRead         = input × LLM_PRICE_CACHE_READ_SHARE
+
+The parameters live in ``/etc/mcprack/env``: ``LLM_PRICE_POWER_W``,
+``LLM_PRICE_KWH_CZK``, ``LLM_PRICE_CAPEX_CZK``, ``LLM_PRICE_LIFETIME_YEARS``,
+``LLM_PRICE_UTILIZATION``, ``LLM_PRICE_MARGIN``, ``LLM_PRICE_CACHE_READ_SHARE``
+and ``LLM_PRICE_USD_CZK`` (CNB rate). Each can be overridden by a command option.
+
+.. code-block:: bash
+
+   # for a known speed (tokens/s)
+   sudo mcprack llm price-calc --prompt-tps 400 --generation-tps 16
+   # from the speed measured in the ledger over the last 30 days; --apply writes the prices
+   sudo mcprack llm calibrate --days 30
+   sudo mcprack llm calibrate --days 30 --apply
+
+``calibrate`` uses the times llama-server reports for every call
+(``prompt_ms``, ``predicted_ms``) and only calls with at least 256 prompt
+tokens, respectively 32 generated tokens.
+
+Usage
+-----
+
+.. code-block:: bash
+
+   sudo mcprack llm usage --month 2026-12 --group-by user --usd-czk 21.5
+
+- ``GET /api/v1/me/llm/usage?month=2026-12&group_by=model``: your own usage
+  (scope ``profile:read`` or ``llm:access``),
+- ``GET /api/v1/admin/llm/usage?month=2026-12&group_by=user&usd_czk=21.5``:
+  every user (the billing basis),
+- ``group_by``: ``user``, ``model``, ``client``, ``day``, ``month``;
+  ``from``/``to`` (``to`` exclusive) instead of ``month``.
+
+Web chat calls are always recorded with client ``web-chat``, also without the
+gateway (then priced with ``CHAT_PRICE_*``).
+
+Price list over the REST API: ``GET``/``POST /api/v1/admin/llm/models``,
+``PUT``/``PATCH``/``DELETE /api/v1/admin/llm/models/<alias>``.

@@ -120,6 +120,7 @@ Contents
    howto/connect-other-clients
    howto/connect-multiflexi-llm
    howto/web-chat
+   howto/llm-gateway
    howto/enable-oauth
    howto/manage-with-ai-agent
    howto/verify-config

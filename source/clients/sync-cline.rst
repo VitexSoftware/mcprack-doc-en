@@ -86,6 +86,15 @@ Users see it on the catalog page (the *Cline CLI* card is first and marked
 ``mcprack_get_recommended_agent``. Check a user's setup with
 ``mcprack user config verify USERNAME cline``.
 
+With the LLM gateway (:doc:`../howto/llm-gateway`) ``mcprack-sync-cline``
+writes **every** model you may use into Cline, with its price (``pricing`` in
+``models.json``), so Cline shows what a task costs and you switch models right
+in Cline. For the gateway the tool mints its own key
+(``POST /api/v1/me/llm-key``) and renews it when it expires; the sync token
+therefore also needs the ``llm:access`` scope. Moving from the LLM's direct
+address to the gateway is an address change: run
+``mcprack-sync-cline sync --set-default`` once.
+
 Without the sync tool
 ---------------------
 
