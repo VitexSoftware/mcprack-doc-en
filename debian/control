@@ -1,4 +1,4 @@
-Source: mcprack-doc
+Source: mcprack-doc-en
 Section: doc
 Priority: optional
 Maintainer: "Vítězslav Dvořák" <info@vitexsoftware.cz>
@@ -8,17 +8,28 @@ Homepage: https://github.com/VitexSoftware/mcprack-doc-en
 Vcs-Git: https://github.com/VitexSoftware/mcprack-doc-en.git
 Vcs-Browser: https://github.com/VitexSoftware/mcprack-doc-en
 
-Package: mcprack-doc
+Package: mcprack-doc-en
 Multi-Arch: foreign
 Depends: ${misc:Depends}
+Breaks: mcprack-doc (<< 1.7.1~)
+Replaces: mcprack-doc (<< 1.7.1~)
 Recommends: apache2 | nginx
 Suggests: mcprack
 Architecture: all
 Description: mcprack HTML documentation
- Sphinx-generated HTML documentation for mcprack, the MCP server catalog and
- client-configuration portal, its client tools (mcprack-client and the
+ Sphinx-generated HTML documentation for mcprack, the MCP gateway, server catalog
+ and client-configuration portal, its client tools (mcprack-client and the
  mcprack-sync-* tools), the Ansible collection and the MCP servers that ship a
  mcprack companion package.
  .
  An Apache2 configuration snippet is enabled automatically on installation.
- An Nginx configuration snippet is installed to /usr/share/doc/mcprack-doc/.
+ An Nginx configuration snippet is installed to /usr/share/doc/mcprack-doc-en/.
+
+Package: mcprack-doc
+Section: oldlibs
+Priority: optional
+Architecture: all
+Depends: mcprack-doc-en, ${misc:Depends}
+Description: transitional package for mcprack-doc-en
+ This is a transitional dummy package. It can be safely removed after
+ mcprack-doc-en has been installed.

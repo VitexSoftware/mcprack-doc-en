@@ -1,0 +1,9 @@
+location /mcprack-doc-en/ {
+    alias /usr/share/doc/mcprack-doc-en/html/;
+    index index.html;
+    try_files $uri $uri/ =404;
+}
+
+location /mcprack-doc/ {
+    return 301 /mcprack-doc-en/;
+}

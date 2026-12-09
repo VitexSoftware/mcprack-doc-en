@@ -1,4 +1,4 @@
-mcprack-doc (1.7.0) UNRELEASED; urgency=medium
+mcprack-doc-en (1.7.1) UNRELEASED; urgency=medium
 
   * Initial documentation project for mcprack, mcprack-client, the
     mcprack-sync-* tools, the Ansible collection and the MCP servers with a

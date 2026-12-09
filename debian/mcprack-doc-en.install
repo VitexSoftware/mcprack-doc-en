@@ -1,0 +1,4 @@
+build/html/* /usr/share/doc/mcprack-doc-en/html
+debian/mcprack-doc-en.nginx /usr/share/doc/mcprack-doc-en
+mcprack-doc-en.svg usr/share/icons/hicolor/scalable/apps/
+debian/cz.vitexsoftware.mcprack_doc_en.metainfo.xml usr/share/metainfo/

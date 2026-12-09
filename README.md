@@ -1,9 +1,9 @@
 # mcprack Documentation
 
-![mcprack Documentation](mcprack-doc.svg)
+![mcprack Documentation](mcprack-doc-en.svg)
 ![Packaging: deb](https://img.shields.io/badge/packaging-.deb-red?logo=debian&logoColor=white)
 
-English documentation for [mcprack](https://github.com/VitexSoftware/mcprack) — a catalog and client-configuration portal for MCP (Model Context Protocol) servers — and for the projects around it: the client sync tools, the Ansible collection and the MCP servers that ship a mcprack companion package.
+English documentation for [mcprack](https://github.com/VitexSoftware/mcprack) — an MCP and LLM gateway, catalog and client-configuration portal for MCP (Model Context Protocol) servers — and for the projects around it: the client sync tools, the Ansible collection and the MCP servers that ship a mcprack companion package.
 
 ## Contents
 
@@ -42,15 +42,15 @@ Other formats: `make epub`, `make latex`, `make text`.
 
 ## Debian Package
 
-The documentation is also distributed as a Debian package (`mcprack-doc`) that installs the built HTML to `/usr/share/doc/mcprack-doc/html/`.
+The documentation is also distributed as a Debian package (`mcprack-doc-en`) that installs the built HTML to `/usr/share/doc/mcprack-doc-en/html/`.
 
 ```bash
 dpkg-buildpackage -b --no-sign
-sudo apt install ./mcprack-doc_*.deb
-# Browse at http://localhost/mcprack-doc/  (requires Apache or Nginx)
+sudo apt install ./mcprack-doc-en_*.deb
+# Browse at http://localhost/mcprack-doc-en/  (requires Apache or Nginx)
 ```
 
-Apache configuration is enabled automatically on install; an Nginx snippet is installed to `/usr/share/doc/mcprack-doc/mcprack-doc.nginx`.
+Apache configuration is enabled automatically on install; an Nginx snippet is installed to `/usr/share/doc/mcprack-doc-en/mcprack-doc-en.nginx`.
 
 ## Documentation Standards
 

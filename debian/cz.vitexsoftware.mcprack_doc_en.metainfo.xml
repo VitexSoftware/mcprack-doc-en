@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="addon">
-  <id>cz.vitexsoftware.mcprack_doc</id>
-  <icon type="stock">mcprack-doc</icon>
+  <id>cz.vitexsoftware.mcprack_doc_en</id>
+  <icon type="stock">mcprack-doc-en</icon>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <name>mcprack Documentation</name>
