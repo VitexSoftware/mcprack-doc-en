@@ -12,6 +12,12 @@ Create a user
 LDAP users are created on their first sign-in (:doc:`../security/authentication`);
 under ``STRICT_SERVER_PERMISSIONS`` they see nothing until you grant access.
 
+.. figure:: /_static/screenshots/admin-users.png
+   :alt: Admin → All Users
+   :width: 100%
+
+   Admin → All Users
+
 Allow servers
 -------------
 

@@ -31,6 +31,12 @@ server.
 Step by step
 ------------
 
+.. figure:: /_static/screenshots/tokens.png
+   :alt: API tokens
+   :width: 100%
+
+   API tokens
+
 1. **Create a token** with the scope ``proxy:access`` (user menu → API tokens, or
    ``POST /api/v1/tokens``). It expires after 90 days unless you choose otherwise.
 2. **Export it** where Claude Code starts — a shell profile, direnv, a secret

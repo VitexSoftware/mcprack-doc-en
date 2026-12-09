@@ -44,6 +44,18 @@ never saved until you submit the form. Creating or editing a server asks you to
 confirm your password again if you have not signed in recently
 (:doc:`../security/reauthentication`).
 
+.. figure:: /_static/screenshots/admin-servers.png
+   :alt: Admin → All Servers
+   :width: 100%
+
+   Admin → All Servers
+
+.. figure:: /_static/screenshots/admin-server-new.png
+   :alt: Admin → New server form
+   :width: 100%
+
+   Admin → New server form
+
 Rules for commands and URLs
 ---------------------------
 
@@ -65,6 +77,13 @@ registers it. Inputs are validated, packages must be pinned to an exact version
 (``INSTALL_ALLOW_SOURCE_BUILDS`` changes that) and npm never runs lifecycle
 scripts. If you use ``ALLOWED_COMMAND_DIRS`` include
 ``/var/lib/mcprack/installs``.
+
+.. figure:: /_static/screenshots/admin-install.png
+   :alt: Admin → Install New Server
+   :width: 100%
+
+   Admin → Install New Server
+
 
 Servers that register themselves
 --------------------------------

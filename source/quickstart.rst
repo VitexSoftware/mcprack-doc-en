@@ -34,8 +34,20 @@ public address:
 Sign in as ``admin``. Administrators must set up two-factor authentication
 before they can use the admin area (:doc:`security/two-factor`).
 
+.. figure:: /_static/screenshots/login.png
+   :alt: Sign-in page
+   :width: 100%
+
+   Sign-in page
+
 3. Subscribe to a server and connect Claude Code
 ------------------------------------------------
+
+.. figure:: /_static/screenshots/servers.png
+   :alt: The MCP servers page: select which servers go into your aggregate endpoint
+   :width: 100%
+
+   The MCP servers page: select which servers go into your aggregate endpoint
 
 1. Open *MCP servers*, subscribe to *Filesystem MCP Server*, and save. If the
    administrator has not allowed access, open its card and request access.
@@ -53,6 +65,12 @@ before they can use the admin area (:doc:`security/two-factor`).
 
 The exact commands for your servers are shown on the *View & Copy* page of the
 ``claude-code`` client. See :doc:`howto/connect-claude-code`.
+
+.. figure:: /_static/screenshots/overview.png
+   :alt: Overview: the aggregate URL and your servers
+   :width: 100%
+
+   Overview: the aggregate URL and your servers
 
 To let an AI agent manage mcprack itself, enable OAuth and add the
 ``mcprack-management`` entry displayed on the overview page. The agent can then
