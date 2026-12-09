@@ -111,6 +111,12 @@ ledger bills the price list, and also stores what OpenRouter reported charging
 (``usage.cost``; shown by ``mcprack llm usage`` as *upstream*) so the margin can
 be checked. A provider without a key offers no models.
 
+The ledger never bills less than what OpenRouter charged plus the margin
+(``usage.cost`` × (1 + ``LLM_OPENROUTER_MARGIN``)). This covers fees that a
+per-token price cannot express: images, web search and cache writes. Do not edit
+OpenRouter prices by hand: control the margin only through
+``LLM_OPENROUTER_MARGIN`` and let ``llm sync`` recompute the prices.
+
 Then offer the models:
 
 .. code-block:: bash
@@ -259,10 +265,62 @@ Prices are **USD per million tokens**, the unit Cline shows. Set them by hand
    output [USD / 1M] = hourly cost / (generated tokens per hour) × (1 + margin) / USD rate
    cacheRead         = input × LLM_PRICE_CACHE_READ_SHARE
 
-The parameters live in ``/etc/mcprack/env``: ``LLM_PRICE_POWER_W``,
-``LLM_PRICE_KWH_CZK``, ``LLM_PRICE_CAPEX_CZK``, ``LLM_PRICE_LIFETIME_YEARS``,
-``LLM_PRICE_UTILIZATION``, ``LLM_PRICE_MARGIN``, ``LLM_PRICE_CACHE_READ_SHARE``
-and ``LLM_PRICE_USD_CZK`` (CNB rate). Each can be overridden by a command option.
+This calculation applies to local models (provider ``local``). Models from
+OpenRouter follow its price list, see above.
+
+The parameters live in ``/etc/mcprack/env``. Each can be overridden by a
+command option.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 38 14 48
+
+   * - Variable
+     - Default
+     - Meaning
+   * - ``LLM_PRICE_POWER_W``
+     - 450
+     - power draw of the server under load [W]
+   * - ``LLM_PRICE_KWH_CZK``
+     - 6
+     - price of 1 kWh [CZK]
+   * - ``LLM_PRICE_CAPEX_CZK``
+     - 60000
+     - hardware price [CZK]
+   * - ``LLM_PRICE_LIFETIME_YEARS``
+     - 3
+     - hardware lifetime [years]
+   * - ``LLM_PRICE_UTILIZATION``
+     - 0.3
+     - share of the time the server is busy (0–1)
+   * - ``LLM_PRICE_MARGIN``
+     - 0.3
+     - margin (0.3 = +30 %)
+   * - ``LLM_PRICE_CACHE_READ_SHARE``
+     - 0.1
+     - cache-read price as a share of the input price
+   * - ``LLM_PRICE_USD_CZK``
+     - 21
+     - CNB rate [CZK per 1 USD]; keep it current
+
+Example with the defaults: electricity costs 0.45 kW × 6 CZK = 2.70 CZK/h,
+hardware depreciation 60,000 / (3 × 8,760 h × 0.3) = 7.61 CZK/h, 10.31 CZK/h in
+total. At 500 tok/s for the prompt and 30 tok/s for generation, input comes to
+≈ $0.35 and output to ≈ $5.91 per million tokens. ``LLM_PRICE_UTILIZATION``
+has the largest effect: the depreciation is divided only by the hours the
+server actually works. At a utilization of 1.0 the hourly cost would drop to
+4.98 CZK.
+
+Recommended procedure:
+
+#. Set the parameters to match the real server (power under load, hardware
+   price, current rate).
+#. Let the model run through the gateway for a while so the ledger collects
+   call timings.
+#. Run ``llm calibrate`` and check the speeds and prices it prints.
+#. Write them with ``--apply``.
+#. Optionally fine-tune the prices by hand in **Admin → LLM models**; a manual
+   price change turns off automatic repricing.
 
 .. code-block:: bash
 
