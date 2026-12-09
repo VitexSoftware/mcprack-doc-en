@@ -8,14 +8,25 @@ Welcome to mcprack's documentation!
    :align: center
    :width: 96px
 
-**mcprack** is a catalog and client-configuration portal for `MCP
+.. image:: _static/images/caterpillar-hero.png
+   :alt: mcprack mascot: a caterpillar hero with a sword
+   :align: center
+   :width: 480px
+
+**mcprack** is an MCP and LLM gateway, catalog and client-configuration portal for `MCP
 <https://modelcontextprotocol.io/>`_ (Model Context Protocol) servers. An
 administrator registers MCP servers once; every user gets one aggregate MCP URL
-for their permitted subscriptions and a ready-to-use configuration for Claude
-Desktop, Claude Code, Cursor or VS Code. Users can browse all registered servers
+for their permitted subscriptions and a ready-to-use configuration for Cline,
+Claude Desktop, Claude Code, Cursor, VS Code or Hermes. Users can browse all registered servers
 and request access from an administrator. Clients never start a local process
 and never see a backend credential: they talk to a per-user FastMCP composition
 endpoint on the mcprack server.
+
+**Versions 1.10 and 1.11** add named server groups and aggregate presets (every
+preset is an aggregate endpoint of its own), a web chat with tool-call approval,
+and an OpenAI-compatible LLM gateway (``/llm/v1``) with per-user keys, model
+grants and a usage and cost ledger. Cline and Hermes join the generated client
+configurations.
 
 **Version 1.9** adds an authenticated MCP management endpoint for AI agents. An
 agent can manage the signed-in user's subscriptions and personal server
@@ -45,6 +56,9 @@ Key Features
   override individual values for themselves.
 - **Access control**: per-user server permissions, configuration templates,
   personal API tokens with scopes, optional MCP OAuth for clients such as Claude.
+- **Web chat and LLM gateway**: talk to a configured model in the browser with
+  your servers as tools (see :doc:`howto/web-chat`), or point any agent at the
+  OpenAI-compatible gateway with a personal key (see :doc:`howto/llm-gateway`).
 - **AI-agent management**: a selectable ``mcprack-management`` catalog server
   exposes self-service and administrative operations inside the user's aggregate
   endpoint, within the account role.

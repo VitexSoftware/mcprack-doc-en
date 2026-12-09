@@ -84,6 +84,33 @@ In ``/etc/mcprack/env``:
    # or LLM_UPSTREAM_API_KEY=...
    LLM_UPSTREAM_TIMEOUT=600
 
+OpenRouter.ai as a second upstream
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Besides (or instead of) the local server the gateway can serve models from
+`OpenRouter <https://openrouter.ai>`_. Every model has a ``provider`` (``local``
+or ``openrouter``); users pick from both through the same ``/llm/v1`` and the
+same personal key. The OpenRouter key stays on the server.
+
+.. code-block:: bash
+
+   LLM_OPENROUTER_API_KEY_FILE=/etc/mcprack/openrouter.key   # or LLM_OPENROUTER_API_KEY=...
+   LLM_OPENROUTER_MARGIN=0.3          # added to OpenRouter's prices (0.3 = +30 %)
+   # optional: LLM_OPENROUTER_BASE_URL, LLM_OPENROUTER_TIMEOUT (120),
+   # LLM_OPENROUTER_APP_URL (default PUBLIC_BASE_URL), LLM_OPENROUTER_APP_TITLE (mcprack)
+
+.. code-block:: bash
+
+   sudo mcprack llm sync --provider openrouter     # lists hundreds of models, all disabled
+   sudo mcprack llm model set anthropic/claude-sonnet-4.5 --enable
+
+``llm sync`` takes prices (per million tokens, plus the margin), context size,
+vision and reasoning support from OpenRouter; such models keep following
+OpenRouter's price list (``price_auto``) until you set a price by hand. The
+ledger bills the price list, and also stores what OpenRouter reported charging
+(``usage.cost``; shown by ``mcprack llm usage`` as *upstream*) so the margin can
+be checked. A provider without a key offers no models.
+
 Then offer the models:
 
 .. code-block:: bash
@@ -127,6 +154,41 @@ enable the timer if your distribution does not do so on install). The sync needs
 ``LLM_UPSTREAM_BASE_URL`` (and the key, if any). It is blocked in the demo
 instance and, in the web UI, requires a recent sign-in like other
 administrator changes.
+
+Enabling and pricing models (web UI)
+------------------------------------
+
+**Admin → LLM models** lists every model with its status, context window and
+price. Click **Edit** to enable a model and set its prices without the command
+line:
+
+.. figure:: /_static/screenshots/admin-llm.png
+   :alt: Admin → LLM models
+   :width: 100%
+
+   Admin → LLM models
+
+.. figure:: /_static/screenshots/admin-llm-model-edit.png
+   :alt: Admin → LLM models → Edit
+   :width: 100%
+
+   Admin → LLM models → Edit
+
+The form sets what ``mcprack llm model set`` sets:
+
+- **Enabled** offers the model to users; **Default model** makes it the
+  default. A model the server no longer lists (*gone upstream*) cannot be
+  enabled.
+- **Prices** are USD per million tokens (input, output, cache read). Changing a
+  price by hand turns off *Keep prices in step with the provider*, so
+  ``llm sync`` no longer overwrites it; leave the price alone to keep following
+  the provider's list.
+- **Context window**, **max input/output tokens**, **vision**, **reasoning
+  efforts** and **thinking toggle** describe what the model can do (see
+  *Reasoning controls* below).
+
+Saving needs a recent sign-in, like other sensitive administrator changes, and
+is written to the audit log. The instance in demo mode refuses it.
 
 Your own key (web UI)
 ---------------------

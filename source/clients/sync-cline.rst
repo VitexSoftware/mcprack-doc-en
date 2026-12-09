@@ -19,6 +19,9 @@ Create a personal API token in mcprack (user menu → API tokens) with the scope
    mcprack-sync-cline sync --set-default
    cline "which MCP tools do you have?"
 
+A ready-made example with your instance's address is also on the ``/view/cline``
+page (the "Easiest: mcprack-sync-cline" card).
+
 What it writes
 --------------
 
