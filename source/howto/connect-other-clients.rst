@@ -47,6 +47,24 @@ From the catalog use *Download Config* or *View & Copy*, or:
   The ``claude``, ``cursor``, ``copilot`` and ``vscode`` formats carry a signed
   user token in the aggregate URL. The file is a credential: do not commit it.
 
+Server groups as separate endpoints
+-----------------------------------
+
+The aggregate exposes every server you subscribed to. A small local model or
+an unattended agent with one job works better with a few servers, so each
+**server group** (*Servers → Groups*) is also an aggregate endpoint:
+
+.. code-block:: text
+
+   /proxy/mcp/aggregate/p/<group id>            # Authorization: Bearer
+   /proxy/mcp/aggregate/<token>/p/<group id>    # signed path token
+
+It serves the group's servers that you may use (disabled or forbidden ones are
+left out; none usable → ``403``) and never changes your subscription. A group
+owned by someone else works when it is shared with you or with everybody. Tool
+names are the same as in the full aggregate. Administrators manage groups of any
+user with ``mcprack user preset list|set|delete``.
+
 MultiFlexi jobs
 ---------------
 

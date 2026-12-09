@@ -73,11 +73,26 @@ Users
      - Show state / set the servers in the generated configuration
    * - ``user override list|set|reset``
      - Individual credential values (:doc:`../concepts/access-control`)
+   * - ``user token create USER --name N``
+     - Personal API token (``--scope`` repeatable, ``--expires-in-days`` or
+       ``--no-expiry``, ``--output FILE`` writes it with mode ``0600``; the raw
+       value is shown only once). ``user token list USER [--all]``,
+       ``user token revoke USER ID``
+   * - ``user preset list|set|delete``
+     - Server groups of a user: ``user preset set USER NAME --server S...``;
+       ``list`` shows the aggregate URL of each group
    * - ``user config show|download|verify USER [CLIENT]``
      - Print, save (mode ``0600``) or verify the generated configuration.
        ``show`` and ``download`` accept ``--per-server`` for one URL per selected
        server instead of the aggregate (:doc:`../howto/verify-config`,
        :doc:`client-formats`)
+
+LLM gateway
+-----------
+
+``llm model add|set|list|grant``, ``llm seed``, ``llm usage``, ``llm calibrate``,
+``llm price-calc`` and ``llm sync`` (reconcile models with the upstream
+``/models``; ``--quiet``) — see :doc:`../howto/llm-gateway`.
 
 Templates
 ---------

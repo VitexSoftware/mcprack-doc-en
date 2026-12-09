@@ -102,6 +102,54 @@ allowed models with their prices and, instead of a shared key,
 ``api_key: null`` plus ``api_key_endpoint``. ``RECOMMENDED_LLM_API_KEY`` is no
 longer handed out.
 
+Keeping the model list in sync with the LLM server
+--------------------------------------------------
+
+The gateway can reconcile its model table with what the LLM server lists on
+``GET /models``:
+
+.. code-block:: bash
+
+   sudo mcprack llm sync           # --quiet for cron/systemd
+   # or: Admin → LLM models → Load models from upstream
+
+- A model the server offers and mcprack does not know is created **disabled**
+  (alias = upstream id), so nothing is exposed before you set a price and
+  enable it.
+- A known model that disappears from the server is marked **unavailable**: it
+  is hidden from users and refused by the gateway, but its settings, grants and
+  usage history stay. It becomes available again when the server lists it.
+- If the server is unreachable or lists no models at all, nothing is changed.
+
+The Debian package ships ``llm-sync.service`` and ``llm-sync.timer`` that run
+the sync every 10 minutes (check with ``systemctl list-timers '*llm-sync*'``;
+enable the timer if your distribution does not do so on install). The sync needs
+``LLM_UPSTREAM_BASE_URL`` (and the key, if any). It is blocked in the demo
+instance and, in the web UI, requires a recent sign-in like other
+administrator changes.
+
+Your own key (web UI)
+---------------------
+
+When the gateway is on, every signed-in user finds **LLM gateway** in the
+sidebar (``/account/llm``). Pick the agent (Cline, OpenCode, Hermes Agent or
+any OpenAI-compatible client), optionally a host name, and mcprack creates a
+key with the ``llm:access`` scope only and shows a ready setup for that agent.
+The key is displayed **once**; creating another one for the same agent and
+host revokes the previous one, and keys can be revoked from the same page.
+Personal tokens for other purposes (``mcprack-sync-*``, MCP relay) are on
+``/account/tokens``.
+
+Reasoning controls
+------------------
+
+A model can offer the chat a reasoning picker: ``--reasoning-efforts
+low,medium,high`` (sent as ``reasoning_effort``) and/or ``--thinking-toggle``
+(adds "Off", sent as ``chat_template_kwargs: {"enable_thinking": false}``), set
+with ``mcprack llm model add|set`` or the admin API. When a user may use
+several models, the chat header shows a model picker and the conversation cost
+is counted per call at the price of the model that answered.
+
 Who may use which model
 -----------------------
 

@@ -128,6 +128,9 @@ Servers, processes and policies
      - Path of ``fastmcp`` if it is not on ``PATH``
    * - ``MCP_PROXY_HANDSHAKE_TIMEOUT``
      - (``15``) Seconds a freshly started process has to answer ``initialize``
+   * - ``MCP_PROXY_USER_REQUEST_TIMEOUT_MAX``
+     - (``900``) Upper bound in seconds for the request timeout a user sets on a
+       server page (keep the reverse proxy's timeout at least as high)
    * - ``MCP_COLD_START_CONCURRENCY``, ``MCP_COLD_START_WAIT``
      - (``3``, ``10``) Servers starting at once per worker; seconds to wait for a slot
    * - ``MCP_CHILD_ENV_ALLOW``

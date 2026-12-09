@@ -35,6 +35,14 @@ Test a command without registering it (the form used by package autopkgtests):
 
    sudo mcprack server probe /usr/bin/mcp-server-filesystem --set-env FS_READONLY=true
 
+A slow server (image generation, long reports) may need more time than the
+default. The administrator sets a timeout per server; any user allowed to use
+the server can also set **Your request timeout (seconds)** on its page. The
+personal value wins for that user only, is capped by
+``MCP_PROXY_USER_REQUEST_TIMEOUT_MAX`` (900 s) and is removed with *Use default
+timeout*. The reverse proxy (Apache ``ProxyTimeout``, nginx
+``proxy_read_timeout``) must allow at least as long.
+
 In the web interface
 --------------------
 

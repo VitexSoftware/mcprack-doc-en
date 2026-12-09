@@ -33,6 +33,11 @@ entry needed by the client.
      - ``mcp.json``
      - ``mcpServers``
      - Signed token in the URL path
+   * - ``hermes``
+     - ``~/.hermes/config.yaml``
+     - ``mcp_servers``
+     - ``Authorization: Bearer ${MCPRACK_TOKEN}`` (value in ``~/.hermes/.env``;
+       none with OAuth: ``hermes mcp login <name>``)
    * - ``vscode``, ``copilot``
      - ``mcp.json``
      - ``servers``
