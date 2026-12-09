@@ -348,6 +348,12 @@ Usage
 - ``group_by``: ``user``, ``model``, ``client``, ``day``, ``month``;
   ``from``/``to`` (``to`` exclusive) instead of ``month``.
 
+Every user sees their own usage (calls, tokens, price in USD per month, grouped
+by model, client or day) on the page ``/account/usage`` (sidebar *LLM usage*).
+Agents can read it with the management MCP tool ``mcprack_get_llm_usage``
+(administrators also ``mcprack_admin_get_llm_usage``). The upstream price
+(*upstream*) is not shown to users.
+
 Web chat calls are always recorded with client ``web-chat``, also without the
 gateway (then priced with ``CHAT_PRICE_*``).
 
