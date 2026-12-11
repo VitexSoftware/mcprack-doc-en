@@ -208,6 +208,38 @@ host revokes the previous one, and keys can be revoked from the same page.
 Personal tokens for other purposes (``mcprack-sync-*``, MCP relay) are on
 ``/account/tokens``.
 
+Macros in a server's environment
+--------------------------------
+
+An MCP server registered in mcprack can call the gateway too - and its tokens
+are then counted to the user who uses it. Instead of fixed values, put these
+macros into the server's environment variables (Admin → Servers → edit →
+*Environment Variables*):
+
+.. code-block:: bash
+
+   OPENAI_BASE_URL={MCPRACK_LLM_URL}
+   OPENAI_API_KEY={MCPRACK_LLM_KEY}
+   LOCAL_MODEL_NAME=qwen3.5-27b      # an alias the user is allowed to use
+
+- ``{MCPRACK_LLM_URL}`` is replaced with ``PUBLIC_BASE_URL`` + ``/llm/v1``
+  every time the configuration is read. The macro itself stays stored, so the
+  address follows a change of ``PUBLIC_BASE_URL``.
+- ``{MCPRACK_LLM_KEY}`` is a personal gateway key of the user the server
+  instance runs for. mcprack mints it on the first start of that user's
+  instance, keeps the raw key only in the private proxy state
+  (``/run/mcprack``) and reuses it while its token is valid. The key appears
+  on ``/account/llm`` as ``llm:mcp-<server name>`` and can be revoked there;
+  the next start mints a new one. Every call is written to ``llm_usage``
+  under that user, so ``group_by=user`` shows who consumed what.
+
+Macros apply to servers mcprack starts as a local command (stdio);
+``{MCPRACK_LLM_KEY}`` is not replaced for a purely network server (only
+``url``). A macro mcprack does not know is left untouched, so a typo stays
+visible in the process environment. ``{MCPRACK_LLM_KEY}`` needs a configured
+gateway (``LLM_UPSTREAM_*`` or ``LLM_OPENROUTER_*``); both macros need
+``PUBLIC_BASE_URL``.
+
 Reasoning controls
 ------------------
 
