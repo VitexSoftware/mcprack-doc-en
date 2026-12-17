@@ -63,6 +63,18 @@ Endpoints for users
      - ``/me/overrides/{serverId}``
      - Personal credential overrides (``?reveal=1`` returns the values)
    * - GET
+     - ``/me/instances``
+     - Your private instances of a server (``?parent_id=``)
+   * - POST
+     - ``/me/servers/{serverId}/instances``
+     - Create an instance
+   * - PATCH, DELETE
+     - ``/me/instances/{serverId}``
+     - Rename / delete an instance
+   * - PUT, DELETE
+     - ``/me/servers/{serverId}/icon``
+     - Set / remove your own icon (JSON ``mimetype``, ``data_base64``)
+   * - GET
      - ``/me/config/{client}``
      - Generated configuration: ``claude``, ``claude-code``, ``cursor``, ``vscode``,
        ``copilot``. ``?auth=token|oauth`` selects the header form for ``claude-code``
@@ -86,6 +98,12 @@ Administrator endpoints
    * - GET, PUT, DELETE
      - ``/admin/servers/{serverId}``
      - One server (``?reveal_secrets=1`` returns its secrets — audited)
+   * - GET
+     - ``/admin/instances``
+     - List instances of all users (``?user_id=``)
+   * - DELETE
+     - ``/admin/instances/{serverId}``
+     - Delete an instance
    * - GET, POST
      - ``/admin/users``
      - List / create users

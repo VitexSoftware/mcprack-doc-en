@@ -41,6 +41,24 @@ Core
    * - ``DEMO_MODE``, ``DEMO_USERNAME``, ``DEMO_PASSWORD``
      - Public demo mode (:doc:`../security/internet-checklist`)
 
+Branding
+--------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - Variable
+     - Meaning
+   * - ``MASCOT_IMAGE``
+     - (``/static/caterpillar-small.png``) Mascot shown in empty states and on
+       the auth pages. The value is used directly as the ``<img src>``; put your
+       own artwork in ``/usr/lib/mcprack/mcprack/static/`` and reference it as
+       ``/static/<file>``.
+   * - ``MASCOT_HERO_IMAGE``
+     - (``/static/caterpillar-hero.png``) Hero mascot on the login and error
+       pages.
+
 Accounts and sign-in
 --------------------
 
