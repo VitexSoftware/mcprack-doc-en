@@ -1,5 +1,6 @@
 mcprack-doc-en (1.7.1) UNRELEASED; urgency=medium
 
+  * Agent Skills how-to (vitex#348).
   * Initial documentation project for mcprack, mcprack-client, the
     mcprack-sync-* tools, the Ansible collection and the MCP servers with a
     mcprack companion package.
