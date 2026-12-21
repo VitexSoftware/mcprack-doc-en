@@ -29,7 +29,7 @@ user's aggregate endpoint. It exposes only that user's enabled, permitted and
 selected servers. Use ``?mode=servers`` or ``--per-server`` when you want one
 entry (and relay URL) per selected server instead.
 
-From the catalog use *Download Config* or *View & Copy*, or:
+From the catalog use *Download Config* or *Client configuration*, or:
 
 .. code-block:: bash
 

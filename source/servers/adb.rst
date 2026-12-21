@@ -1,6 +1,11 @@
 mcp-server-adb
 ==============
 
+.. image:: /_static/logos/adb.png
+   :alt: adb logo
+   :width: 96px
+   :align: right
+
 An MCP server that controls an **Android phone over ADB**: calls, text messages, contacts, apps, screen interaction and media. Based on the ``phone-mcp`` plugin. Companion package: ``mcprack-mcp-server-adb``. Binary: ``/usr/bin/mcp-server-adb``.
 
 .. code-block:: bash

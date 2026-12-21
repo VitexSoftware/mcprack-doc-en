@@ -1,6 +1,11 @@
 mcp-server-zabbix
 =================
 
+.. image:: /_static/logos/zabbix.png
+   :alt: zabbix logo
+   :width: 96px
+   :align: right
+
 An MCP server that gives **complete Zabbix API access through three tools** (Zabbix 6.0+; upstream: ``mpeirone/zabbix-mcp-server``). Companion package: ``mcprack-mcp-server-zabbix``. Binary: ``/usr/bin/mcp-server-zabbix``.
 
 .. code-block:: bash

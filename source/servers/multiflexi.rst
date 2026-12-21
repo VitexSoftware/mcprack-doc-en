@@ -1,6 +1,11 @@
 mcp-server-multiflexi
 =====================
 
+.. image:: /_static/logos/multiflexi.png
+   :alt: multiflexi logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **MultiFlexi** API: applications, jobs, companies, users, run templates, credentials and event sources. Companion package: ``mcprack-mcp-server-multiflexi``. Binary: ``/usr/bin/mcp-server-multiflexi``.
 
 .. code-block:: bash

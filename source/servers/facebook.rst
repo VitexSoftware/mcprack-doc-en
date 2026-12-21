@@ -1,6 +1,11 @@
 mcp-server-facebook
 ===================
 
+.. image:: /_static/logos/facebook.png
+   :alt: facebook logo
+   :width: 96px
+   :align: right
+
 An MCP server for a **Facebook Page**: posts, comments, scheduling and Messenger
 replies. Companion package: ``mcprack-mcp-server-facebook``. Binary:
 ``/usr/bin/mcp-server-facebook``.

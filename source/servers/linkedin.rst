@@ -1,6 +1,11 @@
 mcp-server-linkedin
 ===================
 
+.. image:: /_static/logos/linkedin.png
+   :alt: linkedin logo
+   :width: 96px
+   :align: right
+
 An MCP server that reads **LinkedIn** through your own browser session (upstream: ``stickerdaniel/linkedin-mcp-server``): profiles, companies, jobs, inbox and connection requests. Companion package: ``mcprack-mcp-server-linkedin``. Binary: ``/usr/bin/mcp-server-linkedin``.
 
 .. code-block:: bash

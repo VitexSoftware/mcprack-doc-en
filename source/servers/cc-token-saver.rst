@@ -1,6 +1,11 @@
 mcp-server-cc-token-saver
 =========================
 
+.. image:: /_static/logos/cc-token-saver.png
+   :alt: cc-token-saver logo
+   :width: 96px
+   :align: right
+
 An MCP server that **delegates simple tasks to a local LLM** (any OpenAI-compatible endpoint, for example Ollama or LM Studio) so that a cloud assistant spends fewer tokens. Companion package: ``mcprack-mcp-server-cc-token-saver``. Binary: ``/usr/bin/mcp-server-cc-token-saver``.
 
 .. code-block:: bash

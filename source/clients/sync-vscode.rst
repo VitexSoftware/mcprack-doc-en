@@ -1,6 +1,11 @@
 mcprack-sync-vscode
 ===================
 
+.. image:: /_static/logos/vscode.png
+   :alt: vscode logo
+   :width: 96px
+   :align: right
+
 Keeps the **VS Code / GitHub Copilot** ``mcp.json`` in sync with mcprack. Built on
 :doc:`mcprack-client`. VS Code names the servers map ``servers`` (not
 ``mcpServers``), and the tool requests the ``vscode`` format from mcprack.

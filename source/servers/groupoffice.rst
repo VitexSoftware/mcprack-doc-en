@@ -1,6 +1,11 @@
 mcp-server-groupoffice
 ======================
 
+.. image:: /_static/logos/groupoffice.png
+   :alt: groupoffice logo
+   :width: 96px
+   :align: right
+
 An MCP server for **GroupOffice** groupware, built on FastMCP. It talks to
 GroupOffice's JMAP-style batch/RPC API. Companion package:
 ``mcprack-mcp-server-groupoffice``. Binary: ``/usr/bin/mcp-server-groupoffice``

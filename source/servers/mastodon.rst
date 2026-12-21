@@ -1,6 +1,11 @@
 mcp-server-mastodon
 ===================
 
+.. image:: /_static/logos/mastodon.png
+   :alt: mastodon logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **Mastodon** social network. Companion package:
 ``mcprack-mcp-server-mastodon``. Binary: ``/usr/bin/mcp-server-mastodon``
 (``mastodon-mcp`` is an alias).

@@ -1,6 +1,11 @@
 mcp-server-librenms
 ===================
 
+.. image:: /_static/logos/librenms.png
+   :alt: librenms logo
+   :width: 96px
+   :align: right
+
 An MCP server for **LibreNMS** network monitoring (113 tools): devices, ports, alerts,
 inventory, locations, services, logs, graphs, billing, pollers and Oxidized configs. It
 is a fork of `mhajder/librenms-mcp <https://github.com/mhajder/librenms-mcp>`_ 1.13.0.

@@ -1,6 +1,11 @@
 mcp-server-abraflexi
 ====================
 
+.. image:: /_static/logos/abraflexi.png
+   :alt: abraflexi logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **AbraFlexi** ERP, built on FastMCP and ``python-abraflexi``.
 Companion package: ``mcprack-mcp-server-abraflexi``. Binary:
 ``/usr/bin/mcp-server-abraflexi`` (``abraflexi-mcp`` is a deprecated alias).

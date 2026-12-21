@@ -1,6 +1,11 @@
 mcp-server-semaphore
 ====================
 
+.. image:: /_static/logos/semaphore.png
+   :alt: semaphore logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Semaphore UI**, the web interface for Ansible. Companion
 package: ``mcprack-mcp-server-semaphore``. Binary:
 ``/usr/bin/mcp-server-semaphore`` (``semaphore-mcp`` is an alias). The upstream

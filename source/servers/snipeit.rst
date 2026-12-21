@@ -1,6 +1,11 @@
 mcp-server-snipeit
 ==================
 
+.. image:: /_static/logos/snipeit.png
+   :alt: snipeit logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Snipe-IT** asset management: assets, licenses, users,
 consumables, accessories and related inventory. Companion package:
 ``mcprack-mcp-server-snipeit``. Binary: ``/usr/bin/mcp-server-snipeit``.

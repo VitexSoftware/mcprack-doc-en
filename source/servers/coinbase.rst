@@ -1,6 +1,11 @@
 mcp-server-coinbase
 ===================
 
+.. image:: /_static/logos/coinbase.png
+   :alt: coinbase logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **Coinbase Advanced Trade API**: account balances, market data and orders. Package: ``coinbase-mcp-server``; companion: ``mcprack-mcp-server-coinbase``. Companion package: ``mcprack-mcp-server-coinbase``. Binary: ``/usr/bin/coinbase-mcp-server``.
 
 .. code-block:: bash

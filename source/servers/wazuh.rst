@@ -1,6 +1,11 @@
 mcp-server-wazuh
 ================
 
+.. image:: /_static/logos/wazuh.png
+   :alt: wazuh logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Wazuh 5**. It reads the manager API (port 55000: agents, groups,
 cluster, MITRE) and the indexer (port 9200: events, findings, vulnerability state).
 Companion package: ``mcprack-mcp-server-wazuh``. Binary: ``/usr/bin/mcp-server-wazuh``.

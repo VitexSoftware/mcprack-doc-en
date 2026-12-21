@@ -1,6 +1,11 @@
 mcp-server-googleoffice
 =======================
 
+.. image:: /_static/logos/googleoffice.png
+   :alt: googleoffice logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Google Workspace** (Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks, Contacts, Chat); upstream: ``taylorwilsdon/google_workspace_mcp``. Companion package: ``mcprack-mcp-server-googleoffice``. Binary: ``/usr/bin/mcp-server-googleoffice``.
 
 .. code-block:: bash

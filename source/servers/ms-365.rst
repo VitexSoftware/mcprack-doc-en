@@ -1,6 +1,11 @@
 mcp-server-ms-365
 =================
 
+.. image:: /_static/logos/ms-365.png
+   :alt: ms-365 logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Microsoft 365** through the Graph API: mail, calendar and to-do tasks (upstream: ``Softeria/ms-365-mcp-server``). The binary keeps its upstream name. Companion package: ``mcprack-mcp-server-ms-365``. Binary: ``/usr/bin/ms-365-mcp-server``.
 
 .. code-block:: bash

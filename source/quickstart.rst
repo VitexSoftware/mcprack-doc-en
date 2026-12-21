@@ -63,7 +63,7 @@ before they can use the admin area (:doc:`security/two-factor`).
          https://mcprack.example.com/proxy/mcp/aggregate \
        --header "Authorization: Bearer $MCPRACK_TOKEN"
 
-The exact commands for your servers are shown on the *View & Copy* page of the
+The exact commands for your servers are shown on the *Client configuration* page for the
 ``claude-code`` client. See :doc:`howto/connect-claude-code`.
 
 .. figure:: /_static/screenshots/overview.png

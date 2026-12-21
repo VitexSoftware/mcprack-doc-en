@@ -1,6 +1,11 @@
 mcprack-sync-cursor
 ===================
 
+.. image:: /_static/logos/cursor.png
+   :alt: cursor logo
+   :width: 96px
+   :align: right
+
 Keeps the **Cursor** IDE's ``mcp.json`` in sync with mcprack. Built on
 :doc:`mcprack-client`; the key of the servers map is ``mcpServers``.
 

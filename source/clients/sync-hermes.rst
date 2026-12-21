@@ -1,6 +1,11 @@
 mcprack-sync-hermes
 ===================
 
+.. image:: /_static/logos/hermes.png
+   :alt: hermes logo
+   :width: 96px
+   :align: right
+
 ``mcprack-sync-hermes`` sets up `Hermes Agent
 <https://github.com/NousResearch/hermes-agent>`_ from mcprack: the MCP servers
 you selected and the LLM mcprack recommends. It is built on

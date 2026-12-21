@@ -1,6 +1,11 @@
 mcp-server-ipex
 ===============
 
+.. image:: /_static/logos/ipex.png
+   :alt: ipex logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **IPEX** B2B VoIP/mobile API: customers, numbers, calls and
 invoices. Companion package: ``mcprack-mcp-server-ipex``. Binary:
 ``/usr/bin/mcp-server-ipex``.

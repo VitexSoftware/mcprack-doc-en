@@ -1,6 +1,11 @@
 mcp-server-cnb-cache
 ====================
 
+.. image:: /_static/logos/cnb-cache.png
+   :alt: cnb-cache logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Czech National Bank** exchange rates, conversions and history
 from a `cnb-cache <https://github.com/Spoje-NET/CNB-Cache>`_ instance. Companion
 package: ``mcprack-mcp-server-cnb-cache``. Binary: ``/usr/bin/mcp-server-cnb-cache``.

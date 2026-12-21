@@ -1,6 +1,11 @@
 mcp-server-email
 ================
 
+.. image:: /_static/logos/email.png
+   :alt: email logo
+   :width: 96px
+   :align: right
+
 An MCP server for **reading, searching, organizing and sending email** over IMAP and SMTP (upstream: ``Wh1isper/mcp-email-server``). Companion package: ``mcprack-mcp-server-email``. Binary: ``/usr/bin/mcp-server-email``.
 
 .. code-block:: bash

@@ -1,6 +1,11 @@
 mcp-server-wakatime
 ===================
 
+.. image:: /_static/logos/wakatime.png
+   :alt: wakatime logo
+   :width: 96px
+   :align: right
+
 An MCP server that exposes **WakaTime** summaries over stdio. Companion package: ``mcprack-mcp-server-wakatime``. Binary: ``/usr/bin/mcp-server-wakatime``.
 
 .. code-block:: bash

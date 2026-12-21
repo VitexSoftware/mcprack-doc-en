@@ -1,6 +1,11 @@
 mcp-server-invokeai
 ===================
 
+.. image:: /_static/logos/invokeai.png
+   :alt: invokeai logo
+   :width: 96px
+   :align: right
+
 An MCP server for **InvokeAI** image generation: text-to-image, image-to-image and upscaling against a local InvokeAI instance. Companion package: ``mcprack-mcp-server-invokeai``. Binary: ``/usr/bin/mcp-server-invokeai``.
 
 .. code-block:: bash

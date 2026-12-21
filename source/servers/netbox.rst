@@ -1,6 +1,11 @@
 mcp-server-netbox
 =================
 
+.. image:: /_static/logos/netbox.png
+   :alt: netbox logo
+   :width: 96px
+   :align: right
+
 A **read-only** MCP server for **NetBox** infrastructure data (upstream: ``netboxlabs/netbox-mcp-server``). Companion package: ``mcprack-mcp-server-netbox``. Binary: ``/usr/bin/mcp-server-netbox``.
 
 .. code-block:: bash

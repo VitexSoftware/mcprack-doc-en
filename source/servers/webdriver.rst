@@ -1,6 +1,11 @@
 mcp-server-webdriver
 ====================
 
+.. image:: /_static/logos/webdriver.png
+   :alt: webdriver logo
+   :width: 96px
+   :align: right
+
 An MCP server giving an AI agent direct access to a **Firefox** browser through
 Selenium WebDriver: browser control, plus DevTools information (JavaScript errors,
 console output, failed network resources, computed CSS) captured over WebDriver

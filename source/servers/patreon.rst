@@ -1,6 +1,11 @@
 mcp-server-patreon
 ==================
 
+.. image:: /_static/logos/patreon.png
+   :alt: patreon logo
+   :width: 96px
+   :align: right
+
 An MCP server for your **Patreon** creator data over stdio. Companion package: ``mcprack-mcp-server-patreon``. Binary: ``/usr/bin/mcp-server-patreon``.
 
 .. code-block:: bash

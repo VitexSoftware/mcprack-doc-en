@@ -1,6 +1,11 @@
 mcp-server-ollama
 =================
 
+.. image:: /_static/logos/ollama.png
+   :alt: ollama logo
+   :width: 96px
+   :align: right
+
 An MCP server that exposes local **Ollama** models as tools: list/show/ps, chat,
 generate, embeddings, pull/delete, and an opt-in code-execution tool. Companion
 package: ``mcprack-mcp-server-ollama``. Binary: ``/usr/bin/mcp-server-ollama``.

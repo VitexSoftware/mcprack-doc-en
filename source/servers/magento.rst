@@ -1,6 +1,11 @@
 mcp-server-magento
 ==================
 
+.. image:: /_static/logos/magento.png
+   :alt: magento logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Magento 2** over its REST API: products, stock, categories, orders and revenue. Written in Node.js. Companion package: ``mcprack-mcp-server-magento``. Binary: ``/usr/bin/mcp-server-magento``.
 
 .. code-block:: bash

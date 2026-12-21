@@ -1,6 +1,11 @@
 mcprack-sync-omp
 ================
 
+.. image:: /_static/logos/omp.png
+   :alt: omp logo
+   :width: 96px
+   :align: right
+
 ``mcprack-sync-omp`` merges the MCP servers you selected in mcprack into the
 configuration of `oh-my-pi <https://github.com/can1357/oh-my-pi>`_ (``omp``).
 It is built on :doc:`mcprack-client`. oh-my-pi itself is installed separately.

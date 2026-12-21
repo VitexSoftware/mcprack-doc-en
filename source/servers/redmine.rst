@@ -1,6 +1,11 @@
 mcp-server-redmine
 ==================
 
+.. image:: /_static/logos/redmine.png
+   :alt: redmine logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Redmine** (upstream: ``jztan/redmine-mcp-server``): projects, issues, time tracking, wiki, versions and files. Companion package: ``mcprack-mcp-server-redmine``. Binary: ``/usr/bin/mcp-server-redmine``.
 
 .. code-block:: bash

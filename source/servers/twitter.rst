@@ -1,6 +1,11 @@
 mcp-server-twitter
 ==================
 
+.. image:: /_static/logos/twitter.png
+   :alt: twitter logo
+   :width: 96px
+   :align: right
+
 An MCP server for **X (Twitter)** over API v2: search, timelines, users,
 followers, mentions, posting, likes and bookmarks. Companion package:
 ``mcprack-mcp-server-twitter``. Binary: ``/usr/bin/mcp-server-twitter``.

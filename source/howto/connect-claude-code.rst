@@ -48,7 +48,7 @@ Step by step
 
 3. **Add the aggregate server**, either by saving the download as ``.mcp.json``
    (project scope; Claude Code asks each person to approve a project server once),
-   or with the command from the *View & Copy* page:
+   or with the command from the *Client configuration* page:
 
    .. code-block:: bash
 

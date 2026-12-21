@@ -1,6 +1,11 @@
 mcp-server-datovka
 ==================
 
+.. image:: /_static/logos/datovka.png
+   :alt: datovka logo
+   :width: 96px
+   :align: right
+
 An MCP server for the Czech **ISDS** data box system ("datové schránky"), built on
 FastMCP and ``python3-datovka``. Companion package:
 ``mcprack-mcp-server-datovka``. Binary: ``/usr/bin/mcp-server-datovka``.

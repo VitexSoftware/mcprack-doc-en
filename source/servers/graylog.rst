@@ -1,6 +1,11 @@
 mcp-server-graylog
 ==================
 
+.. image:: /_static/logos/graylog.png
+   :alt: graylog logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Graylog** log management. It runs in one of two modes: ``bridge``
 forwards to the experimental built-in MCP endpoint (``/api/mcp``) of Graylog 7.1+,
 ``api`` serves a fixed set of read-only REST tools. Companion package:

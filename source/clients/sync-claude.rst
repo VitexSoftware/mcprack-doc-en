@@ -1,6 +1,11 @@
 mcprack-sync-claude
 ===================
 
+.. image:: /_static/logos/claude.png
+   :alt: claude logo
+   :width: 96px
+   :align: right
+
 Keeps the MCP configuration of **Claude Desktop** — and optionally **Claude Code** —
 up to date from a mcprack catalog. Built on :doc:`mcprack-client`.
 

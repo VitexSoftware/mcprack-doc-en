@@ -1,6 +1,11 @@
 mcp-server-nextcloud
 ====================
 
+.. image:: /_static/logos/nextcloud.png
+   :alt: nextcloud logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Nextcloud**: notes, calendar, contacts, files (WebDAV), Deck, Talk, mail, news, Collectives and shares. Companion package: ``mcprack-mcp-server-nextcloud``. Binary: ``/usr/bin/mcp-server-nextcloud``.
 
 .. code-block:: bash

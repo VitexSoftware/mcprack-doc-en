@@ -8,123 +8,236 @@ the server appears in the catalog; remove it and the entry disappears
 
 .. list-table::
    :header-rows: 1
-   :widths: 24 26 50
+   :widths: 8 24 26 50
 
-   * - Server package
+   * -
+     - Server package
      - Companion
      - Integrates
-   * - :doc:`mcp-server-abraflexi <abraflexi>`
+   * - .. image:: /_static/logos/abraflexi.png
+          :alt: abraflexi logo
+          :width: 32px
+     - :doc:`mcp-server-abraflexi <abraflexi>`
      - ``mcprack-mcp-server-abraflexi``
      - AbraFlexi ERP (74 tools)
-   * - :doc:`mcp-server-adb <adb>`
+   * - .. image:: /_static/logos/adb.png
+          :alt: adb logo
+          :width: 32px
+     - :doc:`mcp-server-adb <adb>`
      - ``mcprack-mcp-server-adb``
      - Android phone control over ADB
-   * - :doc:`mcp-server-cc-token-saver <cc-token-saver>`
+   * - .. image:: /_static/logos/cc-token-saver.png
+          :alt: cc-token-saver logo
+          :width: 32px
+     - :doc:`mcp-server-cc-token-saver <cc-token-saver>`
      - ``mcprack-mcp-server-cc-token-saver``
      - Local-LLM delegation (9 tools)
-   * - :doc:`mcp-server-cnb-cache <cnb-cache>`
+   * - .. image:: /_static/logos/cnb-cache.png
+          :alt: cnb-cache logo
+          :width: 32px
+     - :doc:`mcp-server-cnb-cache <cnb-cache>`
      - ``mcprack-mcp-server-cnb-cache``
      - Czech National Bank rates via cnb-cache (read-only)
-   * - :doc:`mcp-server-coinbase <coinbase>`
+   * - .. image:: /_static/logos/coinbase.png
+          :alt: coinbase logo
+          :width: 32px
+     - :doc:`mcp-server-coinbase <coinbase>`
      - ``mcprack-mcp-server-coinbase``
      - Coinbase Advanced Trade API
-   * - :doc:`mcp-server-datovka <datovka>`
+   * - .. image:: /_static/logos/datovka.png
+          :alt: datovka logo
+          :width: 32px
+     - :doc:`mcp-server-datovka <datovka>`
      - ``mcprack-mcp-server-datovka``
      - Czech ISDS data boxes (10 tools)
-   * - :doc:`mcp-server-email <email>`
+   * - .. image:: /_static/logos/email.png
+          :alt: email logo
+          :width: 32px
+     - :doc:`mcp-server-email <email>`
      - ``mcprack-mcp-server-email``
      - IMAP/SMTP email
-   * - :doc:`mcp-server-facebook <facebook>`
+   * - .. image:: /_static/logos/facebook.png
+          :alt: facebook logo
+          :width: 32px
+     - :doc:`mcp-server-facebook <facebook>`
      - ``mcprack-mcp-server-facebook``
      - Facebook Page posts and comments (40 tools)
-   * - :doc:`mcp-server-filesystem <filesystem>`
+   * - .. image:: /_static/logos/filesystem.png
+          :alt: filesystem logo
+          :width: 32px
+     - :doc:`mcp-server-filesystem <filesystem>`
      - ``mcprack-mcp-server-filesystem``
      - Linux filesystem operations (10 tools)
-   * - :doc:`mcp-server-googleoffice <googleoffice>`
+   * - .. image:: /_static/logos/googleoffice.png
+          :alt: googleoffice logo
+          :width: 32px
+     - :doc:`mcp-server-googleoffice <googleoffice>`
      - ``mcprack-mcp-server-googleoffice``
      - Google Workspace
-   * - :doc:`mcp-server-grafana <grafana>`
+   * - .. image:: /_static/logos/grafana.png
+          :alt: grafana logo
+          :width: 32px
+     - :doc:`mcp-server-grafana <grafana>`
      - ``mcprack-mcp-server-grafana``
      - Grafana dashboards, queries and alerting
-   * - :doc:`mcp-server-graylog <graylog>`
+   * - .. image:: /_static/logos/graylog.png
+          :alt: graylog logo
+          :width: 32px
+     - :doc:`mcp-server-graylog <graylog>`
      - ``mcprack-mcp-server-graylog``
      - Graylog log management (bridge to built-in MCP, or 5 read-only REST tools)
-   * - :doc:`mcp-server-groupoffice <groupoffice>`
+   * - .. image:: /_static/logos/groupoffice.png
+          :alt: groupoffice logo
+          :width: 32px
+     - :doc:`mcp-server-groupoffice <groupoffice>`
      - ``mcprack-mcp-server-groupoffice``
      - GroupOffice groupware (82 tools)
-   * - :doc:`mcp-server-invokeai <invokeai>`
+   * - .. image:: /_static/logos/invokeai.png
+          :alt: invokeai logo
+          :width: 32px
+     - :doc:`mcp-server-invokeai <invokeai>`
      - ``mcprack-mcp-server-invokeai``
      - InvokeAI image generation (5 tools)
-   * - :doc:`mcp-server-ipex <ipex>`
+   * - .. image:: /_static/logos/ipex.png
+          :alt: ipex logo
+          :width: 32px
+     - :doc:`mcp-server-ipex <ipex>`
      - ``mcprack-mcp-server-ipex``
      - IPEX B2B VoIP/mobile API
-   * - :doc:`mcp-server-librenms <librenms>`
+   * - .. image:: /_static/logos/librenms.png
+          :alt: librenms logo
+          :width: 32px
+     - :doc:`mcp-server-librenms <librenms>`
      - ``mcprack-mcp-server-librenms``
      - LibreNMS network monitoring (113 tools)
-   * - :doc:`mcp-server-linkedin <linkedin>`
+   * - .. image:: /_static/logos/linkedin.png
+          :alt: linkedin logo
+          :width: 32px
+     - :doc:`mcp-server-linkedin <linkedin>`
      - ``mcprack-mcp-server-linkedin``
      - LinkedIn through a browser session
-   * - :doc:`mcp-server-magento <magento>`
+   * - .. image:: /_static/logos/magento.png
+          :alt: magento logo
+          :width: 32px
+     - :doc:`mcp-server-magento <magento>`
      - ``mcprack-mcp-server-magento``
      - Magento 2 store queries (14 tools)
-   * - :doc:`mcp-server-mastodon <mastodon>`
+   * - .. image:: /_static/logos/mastodon.png
+          :alt: mastodon logo
+          :width: 32px
+     - :doc:`mcp-server-mastodon <mastodon>`
      - ``mcprack-mcp-server-mastodon``
      - Mastodon social network (54 tools)
-   * - :doc:`mcp-server-ms-365 <ms-365>`
+   * - .. image:: /_static/logos/ms-365.png
+          :alt: ms-365 logo
+          :width: 32px
+     - :doc:`mcp-server-ms-365 <ms-365>`
      - ``mcprack-mcp-server-ms-365``
      - Microsoft 365 mail, calendar and tasks
-   * - :doc:`mcp-server-multiflexi <multiflexi>`
+   * - .. image:: /_static/logos/multiflexi.png
+          :alt: multiflexi logo
+          :width: 32px
+     - :doc:`mcp-server-multiflexi <multiflexi>`
      - ``mcprack-mcp-server-multiflexi``
      - MultiFlexi automation platform
-   * - :doc:`mcp-server-netbox <netbox>`
+   * - .. image:: /_static/logos/netbox.png
+          :alt: netbox logo
+          :width: 32px
+     - :doc:`mcp-server-netbox <netbox>`
      - ``mcprack-mcp-server-netbox``
      - NetBox infrastructure data (read-only)
-   * - :doc:`mcp-server-nextcloud <nextcloud>`
+   * - .. image:: /_static/logos/nextcloud.png
+          :alt: nextcloud logo
+          :width: 32px
+     - :doc:`mcp-server-nextcloud <nextcloud>`
      - ``mcprack-mcp-server-nextcloud``
      - Nextcloud groupware
-   * - :doc:`mcp-server-ollama <ollama>`
+   * - .. image:: /_static/logos/ollama.png
+          :alt: ollama logo
+          :width: 32px
+     - :doc:`mcp-server-ollama <ollama>`
      - ``mcprack-mcp-server-ollama``
      - Local Ollama models as tools
-   * - :doc:`mcp-server-patreon <patreon>`
+   * - .. image:: /_static/logos/patreon.png
+          :alt: patreon logo
+          :width: 32px
+     - :doc:`mcp-server-patreon <patreon>`
      - ``mcprack-mcp-server-patreon``
      - Patreon creator data
-   * - :doc:`mcp-server-pohoda <pohoda>`
+   * - .. image:: /_static/logos/pohoda.png
+          :alt: pohoda logo
+          :width: 32px
+     - :doc:`mcp-server-pohoda <pohoda>`
      - ``mcprack-mcp-server-pohoda``
      - Stormware Pohoda via mServer
-   * - :doc:`mcp-server-raynet <raynet>`
+   * - .. image:: /_static/logos/raynet.png
+          :alt: raynet logo
+          :width: 32px
+     - :doc:`mcp-server-raynet <raynet>`
      - ``mcprack-mcp-server-raynet``
      - Raynet CRM (59 tools)
-   * - :doc:`mcp-server-redmine <redmine>`
+   * - .. image:: /_static/logos/redmine.png
+          :alt: redmine logo
+          :width: 32px
+     - :doc:`mcp-server-redmine <redmine>`
      - ``mcprack-mcp-server-redmine``
      - Redmine project management (79 tools)
-   * - :doc:`mcp-server-relate <relate>`
+   * -
+     - :doc:`mcp-server-relate <relate>`
      - ``mcprack-mcp-server-relate``
      - Relate Cypher graph database
-   * - :doc:`mcp-server-semaphore <semaphore>`
+   * - .. image:: /_static/logos/semaphore.png
+          :alt: semaphore logo
+          :width: 32px
+     - :doc:`mcp-server-semaphore <semaphore>`
      - ``mcprack-mcp-server-semaphore``
      - Semaphore UI (Ansible automation; 37 tools)
-   * - :doc:`mcp-server-snipeit <snipeit>`
+   * - .. image:: /_static/logos/snipeit.png
+          :alt: snipeit logo
+          :width: 32px
+     - :doc:`mcp-server-snipeit <snipeit>`
      - ``mcprack-mcp-server-snipeit``
      - Snipe-IT asset management (~40 tools)
-   * - :doc:`mcp-server-subreg <subreg>`
+   * - .. image:: /_static/logos/subreg.png
+          :alt: subreg logo
+          :width: 32px
+     - :doc:`mcp-server-subreg <subreg>`
      - ``mcprack-mcp-server-subreg``
      - Subreg.cz domain registrar (21 tools)
-   * - :doc:`mcp-server-twitter <twitter>`
+   * - .. image:: /_static/logos/twitter.png
+          :alt: twitter logo
+          :width: 32px
+     - :doc:`mcp-server-twitter <twitter>`
      - ``mcprack-mcp-server-twitter``
      - X (Twitter) API v2 (24 tools)
-   * - :doc:`mcp-server-wakatime <wakatime>`
+   * - .. image:: /_static/logos/wakatime.png
+          :alt: wakatime logo
+          :width: 32px
+     - :doc:`mcp-server-wakatime <wakatime>`
      - ``mcprack-mcp-server-wakatime``
      - WakaTime summaries (2 tools)
-   * - :doc:`mcp-server-warden <warden>`
+   * - .. image:: /_static/logos/warden.png
+          :alt: warden logo
+          :width: 32px
+     - :doc:`mcp-server-warden <warden>`
      - ``mcprack-mcp-server-warden``
      - Vaultwarden/Bitwarden vault
-   * - :doc:`mcp-server-wazuh <wazuh>`
+   * - .. image:: /_static/logos/wazuh.png
+          :alt: wazuh logo
+          :width: 32px
+     - :doc:`mcp-server-wazuh <wazuh>`
      - ``mcprack-mcp-server-wazuh``
      - Wazuh 5 security monitoring (12 tools)
-   * - :doc:`mcp-server-webdriver <webdriver>`
+   * - .. image:: /_static/logos/webdriver.png
+          :alt: webdriver logo
+          :width: 32px
+     - :doc:`mcp-server-webdriver <webdriver>`
      - ``mcprack-mcp-server-webdriver``
      - Firefox browser automation (43 tools)
-   * - :doc:`mcp-server-zabbix <zabbix>`
+   * - .. image:: /_static/logos/zabbix.png
+          :alt: zabbix logo
+          :width: 32px
+     - :doc:`mcp-server-zabbix <zabbix>`
      - ``mcprack-mcp-server-zabbix``
      - Zabbix monitoring (3 tools)
 
@@ -156,3 +269,5 @@ Other MCP servers
 Any MCP server can be registered by hand (:doc:`../howto/register-server`) without
 a companion package. A companion is worth building when you package the server for
 Debian yourself (:doc:`../development/packaging-mcp-servers`).
+
+Logos and product names belong to their respective owners; they are shown only to identify the integrated project.

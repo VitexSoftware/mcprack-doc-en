@@ -1,6 +1,11 @@
 mcp-server-filesystem
 =====================
 
+.. image:: /_static/logos/filesystem.png
+   :alt: filesystem logo
+   :width: 96px
+   :align: right
+
 An MCP server exposing Linux **filesystem** operations, built on FastMCP. Companion
 package: ``mcprack-mcp-server-filesystem``. Binary:
 ``/usr/bin/mcp-server-filesystem``.

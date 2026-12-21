@@ -1,6 +1,11 @@
 mcp-server-raynet
 =================
 
+.. image:: /_static/logos/raynet.png
+   :alt: raynet logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **Raynet CRM** REST API: business cases, companies, people, leads and activities. 32 read tools and 27 write tools. Companion package: ``mcprack-mcp-server-raynet``. Binary: ``/usr/bin/mcp-server-raynet``.
 
 .. code-block:: bash

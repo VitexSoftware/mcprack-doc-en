@@ -1,6 +1,11 @@
 mcp-server-subreg
 =================
 
+.. image:: /_static/logos/subreg.png
+   :alt: subreg logo
+   :width: 96px
+   :align: right
+
 An MCP server for the **Subreg.cz** domain registrar, exposing its SOAP API; built
 on FastMCP and ``python3-subreg-client``. Companion package:
 ``mcprack-mcp-server-subreg``. Binary: ``/usr/bin/mcp-server-subreg``.

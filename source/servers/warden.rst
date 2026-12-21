@@ -1,6 +1,11 @@
 mcp-server-warden
 =================
 
+.. image:: /_static/logos/warden.png
+   :alt: warden logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Vaultwarden / Bitwarden** through the Bitwarden CLI (``bw``): items, TOTP codes, notes, folders, organizations and Sends. Binary: ``warden-mcp``. Companion package: ``mcprack-mcp-server-warden``. Binary: ``/usr/bin/warden-mcp``.
 
 .. code-block:: bash

@@ -1,6 +1,11 @@
 mcp-server-grafana
 ==================
 
+.. image:: /_static/logos/grafana.png
+   :alt: grafana logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Grafana**: dashboards, datasources, Prometheus/Loki queries,
 alert rules, incidents and annotations. Companion package:
 ``mcprack-mcp-server-grafana``. Binary: ``/usr/bin/mcp-server-grafana``.

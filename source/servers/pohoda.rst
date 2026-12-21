@@ -1,6 +1,11 @@
 mcp-server-pohoda
 =================
 
+.. image:: /_static/logos/pohoda.png
+   :alt: pohoda logo
+   :width: 96px
+   :align: right
+
 An MCP server for **Stormware Pohoda** accounting through the mServer XML API:
 invoices, orders, stock and contacts. Companion package:
 ``mcprack-mcp-server-pohoda``. Binary: ``/usr/bin/mcp-server-pohoda``.

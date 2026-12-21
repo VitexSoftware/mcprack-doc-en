@@ -1,6 +1,11 @@
 mcprack-sync-cline (recommended agent)
 ======================================
 
+.. image:: /_static/logos/cline.png
+   :alt: cline logo
+   :width: 96px
+   :align: right
+
 mcprack recommends the open-source **Cline CLI** (command ``cline``, Debian
 package ``cline-client``) with a self-hosted LLM as the AI agent for its users.
 ``mcprack-sync-cline`` sets Cline up in one step: the MCP servers you selected
@@ -101,7 +106,7 @@ address to the gateway is an address change: run
 Without the sync tool
 ---------------------
 
-*View & Copy* on the Cline card shows equivalent commands:
+*Client configuration* on the Cline card shows equivalent commands:
 
 .. code-block:: bash
 
