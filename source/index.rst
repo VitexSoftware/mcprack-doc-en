@@ -87,7 +87,8 @@ Related projects
        `mcprack-sync-claude <https://github.com/VitexSoftware/mcprack-sync-claude>`_,
        `-cursor <https://github.com/VitexSoftware/mcprack-sync-cursor>`_,
        `-vscode <https://github.com/VitexSoftware/mcprack-sync-vscode>`_,
-       `-hermes <https://github.com/VitexSoftware/mcprack-sync-hermes>`_
+       `-hermes <https://github.com/VitexSoftware/mcprack-sync-hermes>`_,
+       `-omp <https://github.com/VitexSoftware/mcprack-sync-omp>`_
      - Keep a client's MCP configuration in sync with mcprack
    * - `mcprack-ansible-collection <https://github.com/VitexSoftware/mcprack-ansible-collection>`_
      - ``vitexsoftware.mcprack`` Ansible collection
@@ -175,6 +176,7 @@ Contents
    clients/sync-cursor
    clients/sync-vscode
    clients/sync-hermes
+   clients/sync-omp
 
 .. toctree::
    :maxdepth: 2
