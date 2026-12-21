@@ -49,7 +49,7 @@ before they can use the admin area (:doc:`security/two-factor`).
 
    The MCP servers page: select which servers go into your aggregate endpoint
 
-1. Open *MCP servers*, subscribe to *Filesystem MCP Server*, and save. If the
+1. Open *MCP servers*, switch *Filesystem MCP Server* to *Subscribe* (it is saved immediately). If the
    administrator has not allowed access, open its card and request access.
 2. Return to the overview. It shows the aggregate URL and the servers available
    through it.

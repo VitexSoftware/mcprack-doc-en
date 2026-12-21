@@ -20,6 +20,13 @@ access to it. Deleting an instance removes its configuration and secrets.
 The server must allow user overrides. At most ten instances of one server per
 user are possible.
 
+Service logo and package icon
+-----------------------------
+
+Server listings show the logo of the service a server connects to, for example
+AbraFlexi. The server's page adds a small badge with the icon of the Debian
+package. A server without a service logo shows the package icon.
+
 Your own icons
 --------------
 

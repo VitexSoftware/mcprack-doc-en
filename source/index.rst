@@ -126,6 +126,7 @@ Contents
    concepts/credentials
    concepts/audit
    concepts/comparison-open-webui
+   concepts/comparison-hermes-agent
 
 .. toctree::
    :maxdepth: 2
