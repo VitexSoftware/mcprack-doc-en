@@ -84,6 +84,41 @@ In ``/etc/mcprack/env``:
    # or LLM_UPSTREAM_API_KEY=...
    LLM_UPSTREAM_TIMEOUT=600
 
+Several LLM servers
+~~~~~~~~~~~~~~~~~~~
+
+The ``local`` models can run on several llama.cpp machines, each with its own
+set of models. ``LLM_UPSTREAM_*`` stays the backend named ``local``; add more on
+**Admin → LLM Backends**, over ``GET``/``POST /api/v1/admin/llm/backends`` and
+``PUT``/``DELETE …/backends/<name>``, or on the command line:
+
+.. code-block:: bash
+
+   sudo mcprack llm backend add gpu2 --url http://10.0.0.2:8080/v1 --max-parallel 4 --api-key-file -
+   sudo mcprack llm sync                  # or: llm sync --backend gpu2
+   sudo mcprack llm backend list
+   sudo mcprack llm backend test gpu2
+   sudo mcprack llm backend set gpu2 --disable
+
+A model offered by several backends is listed **once** and has one price. For
+each call mcprack picks, in this order: a machine with a free slot
+(``max_parallel``, use the ``--parallel`` of llama-server), the one that
+answered the same user and client in the last 10 minutes (prompt cache), one
+with the model already loaded, then the least busy one with the lower
+``priority``. When a machine cannot be reached or answers 502/503/504, the call
+goes to the next one and the failed one is avoided for 30 s. A request that was
+refused, or timed out while being computed, is not repeated.
+
+- Under one model id every machine must run the same model and quantization;
+  mcprack cannot check that. A machine with a smaller context is used only when
+  no other can take the call (**LLM Models** shows a warning).
+- One call runs on one machine: more machines mean more calls at once, not a
+  faster answer or a larger model.
+- Each call in progress holds a gunicorn thread; with more machines raise
+  ``GUNICORN_THREADS``.
+- The usage ledger records the backend (``llm usage --group-by backend``,
+  administrators only). Keys are stored encrypted and never shown again.
+
 OpenRouter.ai as a second upstream
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -377,7 +412,8 @@ Usage
   (scope ``profile:read`` or ``llm:access``),
 - ``GET /api/v1/admin/llm/usage?month=2026-12&group_by=user&usd_czk=21.5``:
   every user (the billing basis),
-- ``group_by``: ``user``, ``model``, ``client``, ``day``, ``month``;
+- ``group_by``: ``user``, ``model``, ``client``, ``day``, ``month``, ``backend``
+  (``user`` and ``backend`` for administrators only);
   ``from``/``to`` (``to`` exclusive) instead of ``month``.
 
 Every user sees their own usage (calls, tokens, price in USD per month, grouped
