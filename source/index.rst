@@ -90,6 +90,8 @@ Related projects
        `-hermes <https://github.com/VitexSoftware/mcprack-sync-hermes>`_,
        `-omp <https://github.com/VitexSoftware/mcprack-sync-omp>`_
      - Keep a client's MCP configuration in sync with mcprack
+   * - `mcprack-tui <https://github.com/VitexSoftware/mcprack-tui>`_
+     - Terminal application that controls a mcprack instance
    * - `mcprack-ansible-collection <https://github.com/VitexSoftware/mcprack-ansible-collection>`_
      - ``vitexsoftware.mcprack`` Ansible collection
    * - ``mcp-server-*``
@@ -179,6 +181,7 @@ Contents
    clients/sync-vscode
    clients/sync-hermes
    clients/sync-omp
+   clients/mcprack-tui
 
 .. toctree::
    :maxdepth: 2

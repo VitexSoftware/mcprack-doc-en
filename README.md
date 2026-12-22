@@ -11,7 +11,7 @@ English documentation for [mcprack](https://github.com/VitexSoftware/mcprack) �
 - **Core Concepts** — architecture, relay and tokens, access control, credentials, audit
 - **How-To Guides** — registering servers, granting access, connecting Claude Code and other clients, OAuth, verifying a configuration, key rotation, monitoring
 - **Security** — authentication, two-factor authentication, fresh re-authentication, command and URL policies, the audit mirror, an internet-exposure checklist
-- **Client Tools** — `mcprack-client`, `mcprack-sync-claude`, `-cursor`, `-vscode`
+- **Client Tools** — `mcprack-client`, `mcprack-sync-claude`, `-cursor`, `-vscode`, `mcprack-tui`
 - **Automation** — the `vitexsoftware.mcprack` Ansible collection
 - **MCP Servers with a Companion** — AbraFlexi, CNB Cache, Datovka, Facebook, filesystem, Grafana, Graylog, GroupOffice, IPEX, LibreNMS, Mastodon, Ollama, Pohoda, Relate, Semaphore, Snipe-IT, Subreg, Twitter/X, Wazuh, WebDriver, and more
 - **Reference** — configuration, CLI, REST API, client formats, troubleshooting
@@ -65,5 +65,6 @@ See [AGENTS.md](AGENTS.md). Key rules: English only; active voice; second person
 | [mcprack-sync-claude](https://github.com/VitexSoftware/mcprack-sync-claude) | Claude Desktop / Claude Code sync |
 | [mcprack-sync-cursor](https://github.com/VitexSoftware/mcprack-sync-cursor) | Cursor sync |
 | [mcprack-sync-vscode](https://github.com/VitexSoftware/mcprack-sync-vscode) | VS Code / Copilot sync |
+| [mcprack-tui](https://github.com/VitexSoftware/mcprack-tui) | Terminal application |
 | [mcprack-ansible-collection](https://github.com/VitexSoftware/mcprack-ansible-collection) | Ansible collection |
 | [mcp-server-\*](https://github.com/VitexSoftware/mcprack#mcp-server-projects) companions | MCP servers with a `mcprack-mcp-server-*` companion package — see `source/servers/` |

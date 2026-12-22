@@ -3,6 +3,7 @@ REST API
 
 The API lives under ``/api/v1``. The machine-readable description is served at
 ``/api/v1/openapi.json`` (OpenAPI 3).
+A ready-made client of this API for the terminal is :doc:`../clients/mcprack-tui`.
 
 Authentication
 --------------
