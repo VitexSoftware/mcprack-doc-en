@@ -260,6 +260,12 @@ host revokes the previous one, and keys can be revoked from the same page.
 Personal tokens for other purposes (``mcprack-sync-*``, MCP relay) are on
 ``/account/tokens``.
 
+.. figure:: /_static/screenshots/account-llm.png
+   :alt: LLM gateway: address and models, a new key with the agent setup and the key list
+   :width: 100%
+
+   Address and models, a freshly created key with its setup, and your keys
+
 Macros in a server's environment
 --------------------------------
 

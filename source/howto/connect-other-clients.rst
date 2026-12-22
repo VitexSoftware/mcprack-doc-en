@@ -21,38 +21,56 @@ Connecting other clients
      - ``vscode`` (alias ``copilot``)
      - Linux ``~/.config/Code/User/mcp.json`` (the user profile)
 
+The client configuration page
+-----------------------------
+
+On *Client configuration* (``/client-config``) you pick the application you
+want to use mcprack in. Type to filter the list; the recommended client is
+marked with a star. The *Automatic* tab shows the commands that install a sync
+tool, which then keeps your servers up to date.
+
+.. figure:: /_static/screenshots/client-config.png
+   :alt: Client configuration: application picker and automatic setup
+   :width: 100%
+
+   Picking an application and automatic setup
+
+The *Manual* tab holds a ready configuration to copy or download.
+
+.. figure:: /_static/screenshots/client-config-manual.png
+   :alt: Client configuration: manual setup
+   :width: 100%
+
+   Manual setup
+
 Download
 --------
 
-By default each client configuration has one ``mcprack`` entry whose URL is the
-user's aggregate endpoint. It exposes only that user's enabled, permitted and
-selected servers. Use ``?mode=servers`` or ``--per-server`` when you want one
-entry (and relay URL) per selected server instead.
+A client configuration has one entry (and relay URL) per selected server that
+the user has enabled and is permitted to use. To expose several servers under
+one URL, create a server group (see below).
 
-From the catalog use *Download Config* or *Client configuration*, or:
+The same configuration is available from the API and the command line:
 
 .. code-block:: bash
 
    curl -H "Authorization: Bearer $TOKEN" \
         https://mcprack.example.com/api/v1/me/config/cursor
-   curl -H "Authorization: Bearer $TOKEN" \
-        'https://mcprack.example.com/api/v1/me/config/cursor?mode=servers'
    sudo mcprack user config download alice vscode --out mcp.json
-   sudo mcprack user config download alice vscode --per-server --out mcp.json
 
 ``user config download`` creates the file with mode ``0600``.
 
 .. warning::
 
   The ``claude``, ``cursor``, ``copilot`` and ``vscode`` formats carry a signed
-  user token in the aggregate URL. The file is a credential: do not commit it.
+  user token in the URL. The file is a credential: do not commit it.
 
 Server groups as separate endpoints
 -----------------------------------
 
-The aggregate exposes every server you subscribed to. A small local model or
+A small local model or
 an unattended agent with one job works better with a few servers, so each
-**server group** (*Servers → Groups*) is also an aggregate endpoint:
+**server group** (*Servers → Groups*) is an aggregate endpoint with a single URL:
 
 .. code-block:: text
 
@@ -61,8 +79,7 @@ an unattended agent with one job works better with a few servers, so each
 
 It serves the group's servers that you may use (disabled or forbidden ones are
 left out; none usable → ``403``) and never changes your subscription. A group
-owned by someone else works when it is shared with you or with everybody. Tool
-names are the same as in the full aggregate. Administrators manage groups of any
+owned by someone else works when it is shared with you or with everybody. Administrators manage groups of any
 user with ``mcprack user preset list|set|delete``.
 
 MultiFlexi jobs
