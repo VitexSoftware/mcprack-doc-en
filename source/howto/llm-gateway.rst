@@ -100,6 +100,12 @@ set of models. ``LLM_UPSTREAM_*`` stays the backend named ``local``; add more on
    sudo mcprack llm backend test gpu2
    sudo mcprack llm backend set gpu2 --disable
 
+.. figure:: /_static/screenshots/admin-llm-backends.png
+   :alt: Admin → LLM Backends
+   :width: 100%
+
+   Admin → LLM Backends
+
 A model offered by several backends is listed **once** and has one price. For
 each call mcprack picks, in this order: a machine with a free slot
 (``max_parallel``, use the ``--parallel`` of llama-server), the one that
@@ -115,7 +121,8 @@ refused, or timed out while being computed, is not repeated.
 - One call runs on one machine: more machines mean more calls at once, not a
   faster answer or a larger model.
 - Each call in progress holds a gunicorn thread; with more machines raise
-  ``GUNICORN_THREADS``.
+  ``GUNICORN_THREADS``. The **Source LLM Diagnostics** page warns when there
+  are too few.
 - The usage ledger records the backend (``llm usage --group-by backend``,
   administrators only). Keys are stored encrypted and never shown again.
 
