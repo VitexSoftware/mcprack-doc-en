@@ -106,6 +106,16 @@ set of models. ``LLM_UPSTREAM_*`` stays the backend named ``local``; add more on
 
    Admin → LLM Backends
 
+Check the connection to every source on **Source LLM Diagnostics** with
+**Test source LLM connectivity**. When all is well, each source is *reachable*
+and lists its models:
+
+.. figure:: /_static/screenshots/admin-llm-diagnostics.png
+   :alt: Source LLM Diagnostics after a successful test
+   :width: 100%
+
+   Source LLM Diagnostics after a successful test
+
 A model offered by several backends is listed **once** and has one price. For
 each call mcprack picks, in this order: a machine with a free slot
 (``max_parallel``, use the ``--parallel`` of llama-server), the one that
