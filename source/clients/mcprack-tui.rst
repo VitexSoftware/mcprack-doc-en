@@ -15,6 +15,12 @@ It is not a sync tool: it does not change the configuration of an AI client on i
 own. It is not built on :doc:`mcprack-client` either, but it reads the same
 ``client.env`` files.
 
+.. figure:: /_static/screenshots/mcprack-tui.png
+   :alt: mcprack-tui with agent terminals, a chat window and the model picker
+   :width: 100%
+
+   mcprack-tui with agent terminals (omp, Claude Code, Hermes, Cline), a chat window and the model picker
+
 Install
 -------
 
