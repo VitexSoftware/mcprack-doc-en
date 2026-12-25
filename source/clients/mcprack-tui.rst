@@ -11,9 +11,9 @@ terminal application that controls a mcprack instance. It uses only the
 :doc:`REST API <../reference/rest-api>`, so the instance can be on another
 machine. The interface is available in English and Czech.
 
-It is not a sync tool: it does not change the configuration of an AI client on its
-own. It is not built on :doc:`mcprack-client` either, but it reads the same
-``client.env`` files.
+It is not a sync tool itself, but it runs the installed ``mcprack-sync-*`` tools
+from its *Sync* and *Agents* menus. It is not built on :doc:`mcprack-client`, but
+it reads the same ``client.env`` files.
 
 .. figure:: /_static/screenshots/mcprack-tui.png
    :alt: mcprack-tui with agent terminals, a chat window and the model picker
@@ -33,8 +33,9 @@ Create a token
 
 Open *API tokens* in the web UI and choose the purpose *Terminal application
 (mcprack-tui)*. This purpose is available from mcprack 1.13. It covers the
-everyday work of a user, but not the *API tokens* screen of the application and
-not administration.
+everyday work of a user, including ``proxy:access`` for the agents started from
+the application, but not the *API tokens* screen and not administration. A token
+keeps the scopes it was created with, so create a new one when you need more.
 
 With an older mcprack, or when you need ``tokens:manage`` or ``admin:*``, create
 the token on the mcprack server:
@@ -43,7 +44,7 @@ the token on the mcprack server:
 
    sudo mcprack user token create alice --name tui@laptop \
        --scope profile:read --scope servers:read --scope selections:manage \
-       --scope overrides:manage --scope config:read --scope llm:access \
+       --scope overrides:manage --scope config:read --scope llm:access --scope proxy:access \
        --scope admin:read --scope admin:write \
        --expires-in-days 30 --output tui.token
 
@@ -74,6 +75,10 @@ The scopes you need depend on what you want to do:
      - ``config:read`` or ``llm:access``
    * - See your LLM usage
      - ``profile:read`` or ``llm:access``
+   * - Let started agents use your MCP servers
+     - ``proxy:access``
+   * - Use the tools of a group of MCP servers in a chat
+     - ``chat:access``
    * - List, create and revoke API tokens
      - ``tokens:manage``
    * - View the administration screens
@@ -121,7 +126,12 @@ What you can do
    configuration (preview and save) and API tokens.
 
 *LLM*
-   The models you may use and your usage by month.
+   The models you may use, your usage by month, chats, the shared prompt, the
+   model benchmark and saved files.
+
+*Sync* and *Agents*
+   The ``mcprack-sync-*`` tools and AI agents installed on your computer. A menu
+   appears only when something for it is installed.
 
 *Administration*
    Servers, users with their permissions and subscriptions, access requests,
@@ -131,8 +141,106 @@ What you can do
 *MCPrack → Status* shows the health of the instance, your account and your MCP
 servers. Change the language in the *Help* menu.
 
-Use the web UI for chat, installing and testing servers, setting up two-factor
+Use the web UI for installing and testing servers, setting up two-factor
 authentication, training data, and the environment and secrets of a server.
+
+Chat
+----
+
+*LLM → New chat* opens a chat window. Several windows may answer at once, each
+with its own model. In *LLM → Models* the *Chat* button (or ``c``) starts a chat
+with the selected model. Check several rows (``Space``) and choose *Chat all* (or
+``a``) to open one chat for each of them side by side, together with the shared
+prompt. Chatting needs the ``llm:access`` scope.
+
+Answers are formatted from Markdown; ``F4`` switches to the source and back. The
+status row tells how long you waited. *LLM → Saved chats* reopens or deletes
+conversations. They are stored on your computer, separately for each instance,
+and are not the history of the web chat.
+
+MCP tools in a chat
+^^^^^^^^^^^^^^^^^^^
+
+*LLM → MCP server group* offers the model the tools of the servers in one of your
+groups. You create groups on the *Groups* page of the web interface.
+
+.. note::
+
+   This needs a mcprack server which provides the ``/api/v1/groups`` and
+   ``/api/v1/chat`` endpoints, and a token with ``chat:access``. An older server
+   offers neither, and its web page cannot issue such a token.
+
+A tool never runs by itself. The application shows the call and its arguments
+with the buttons *Allow*, *Always*, *Deny* and *Stop*. *Always* applies to that
+tool in that window and is not offered for a destructive tool. The answer then
+arrives at once, not word by word.
+
+.. warning::
+
+   The approval is asked by the application. The server runs whatever a token
+   with ``chat:access`` sends it, so protect that token.
+
+Compare models and agents
+-------------------------
+
+Shared prompt
+^^^^^^^^^^^^^
+
+*LLM → Shared prompt* sends the same text to every checked chat and agent window.
+With *Chats one after another* (on by default) a chat gets the prompt when the
+previous one has answered. *Reset* starts the checked windows again, after a
+confirmation.
+
+Every sending is recorded. In *Results* you rate each attempt, summarise the
+ratings by model or agent, and export Markdown or CSV. For an agent, enter its
+model and settings yourself.
+
+.. warning::
+
+   The application cannot tell that an agent waits for a confirmation. The prompt
+   with its ``Enter`` could confirm the preselected choice, so uncheck such a
+   window first. Text already typed into an agent is sent together with the
+   prompt.
+
+Model benchmark
+^^^^^^^^^^^^^^^
+
+*LLM → Model benchmark* sends the same tasks to the models you choose, one, three
+or five times each. The tasks are written in Czech. *Benchmark results* shows the
+attempts passed and the median time, and *Compare runs* puts two runs side by
+side. The benchmark needs ``python3``. It runs the code written by a model only
+inside ``bwrap``; without bubblewrap or a user systemd that task is not rated.
+
+Files
+^^^^^
+
+*Hand results to a window* gives a benchmark run or the recorded results to an
+open chat or agent with your task. *Save files from the answer* stores the code
+blocks of a chat answer as files, and *Saved files* lists them. An existing file
+is never overwritten. Results quote answers of the tested models, which may
+contain instructions: watch what the receiving agent does.
+
+Sync and Agents menus
+---------------------
+
+A tool chosen in the *Sync* menu runs ``sync`` with the URL and token of the
+application. The *Agents* menu offers the installed Cline, Hermes, Claude Code,
+Codex, omp, Mistral Vibe and GitHub Copilot CLI, each in its own terminal window.
+
+Before an agent starts, the application runs its ``mcprack-sync-*`` tool without
+asking (with ``--envfile`` it asks first). If the tool is missing, the token lacks
+``proxy:access`` or the synchronisation fails, you are told why and may start the
+agent as it is. GitHub Copilot CLI has no sync tool yet.
+
+.. warning::
+
+   The written configuration holds the token of the application (except where the
+   agent signs in by OAuth), so the agent can use every right of that token. Do
+   not run agents with an administrator's token.
+
+While a terminal window is focused, the application keeps only ``Alt-X``,
+``F10``, ``F5``, ``F6`` and ``Alt-F3``. ``Alt-End`` sends every key to the agent
+and gives them back.
 
 Keys
 ----
@@ -154,7 +262,13 @@ Keys
    * - ``r``
      - Refresh
    * - ``/``
-     - Filter
+     - Filter, applied while you type; ``Esc`` clears it
+   * - ``c``, ``Space``, ``a``
+     - In *LLM → Models*: chat, check the row, chat with all checked
+   * - ``Enter``, ``Ctrl-Enter`` or ``Alt-Enter``
+     - In a chat or the shared prompt: send, new line
+   * - ``Esc``, ``F4``
+     - In a chat: stop the answer, formatted text or source
    * - ``i``, ``F2``
      - Actions; in a form ``F2`` offers the possible values
    * - ``Alt-I``
@@ -173,7 +287,9 @@ Security
 - Stored secrets are never read or displayed. Saving your configuration of a server
   therefore replaces it whole: enter every value you want to keep. Keys that already
   have a value are marked ``+``.
-- A new API token is shown once. Saved files have mode ``0600``.
+- A new API token is shown once. Exported files have mode ``0600``.
+- Saved chats and recorded results are not encrypted. An export contains the
+  prompts and answers.
 
 .. warning::
 
