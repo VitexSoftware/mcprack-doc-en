@@ -88,7 +88,8 @@ Related projects
        `-cursor <https://github.com/VitexSoftware/mcprack-sync-cursor>`_,
        `-vscode <https://github.com/VitexSoftware/mcprack-sync-vscode>`_,
        `-hermes <https://github.com/VitexSoftware/mcprack-sync-hermes>`_,
-       `-omp <https://github.com/VitexSoftware/mcprack-sync-omp>`_
+       `-omp <https://github.com/VitexSoftware/mcprack-sync-omp>`_,
+       `-codex <https://github.com/VitexSoftware/mcprack-sync-codex>`_
      - Keep a client's MCP configuration in sync with mcprack
    * - `mcprack-tui <https://github.com/VitexSoftware/mcprack-tui>`_
      - Terminal application that controls a mcprack instance
@@ -179,6 +180,7 @@ Contents
    clients/sync-claude
    clients/sync-cursor
    clients/sync-vscode
+   clients/sync-codex
    clients/sync-hermes
    clients/sync-omp
    clients/mcprack-tui

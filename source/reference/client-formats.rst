@@ -33,6 +33,11 @@ entry needed by the client.
      - ``mcp.json``
      - ``mcpServers``
      - Signed token in the URL path
+   * - ``codex``
+     - ``~/.codex/config.toml``
+     - ``mcp_servers`` (TOML)
+     - ``bearer_token_env_var = "MCPRACK_TOKEN"`` (value in ``~/.codex/.env``;
+       none with OAuth: ``codex mcp login <name>``)
    * - ``hermes``
      - ``~/.hermes/config.yaml``
      - ``mcp_servers``

@@ -34,6 +34,8 @@ Tick the skills you want on the **Skills** page, then sync as usual:
      - ``~/.claude/skills``
    * - ``mcprack-sync-cline``
      - ``~/.cline/skills`` (``$CLINE_DIR/skills``)
+   * - ``mcprack-sync-codex``
+     - ``~/.agents/skills``
    * - ``mcprack-sync-cursor``
      - ``~/.cursor/skills``
    * - ``mcprack-sync-hermes``
