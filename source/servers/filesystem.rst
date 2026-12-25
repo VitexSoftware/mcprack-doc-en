@@ -44,6 +44,19 @@ Tools
    that user. Point ``FS_ROOT`` at a dedicated directory, never at ``/``, and keep
    ``FS_READONLY=true`` unless users really need to write.
 
+Chat files (mcprack 1.14 and newer)
+-----------------------------------
+
+The companion package presets ``FS_ROOT={MCPRACK_CHAT_FILES}`` and
+``FS_READONLY=false`` unless the administrator configured ``FS_ROOT``. Each user
+then works only with the files of their own web chats, one folder per chat. The
+model reads the attachments, and files it writes into the chat's folder are
+offered for download in the chat.
+
+- The user's quota does not stop such writes; the model is only warned.
+- Files outside a saved chat are deleted after ``CHAT_ARTIFACT_TTL_SECONDS``.
+- Only an administrator can set ``FS_ROOT`` and ``FS_READONLY``.
+
 Registering with a root directory
 ---------------------------------
 
