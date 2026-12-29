@@ -28,6 +28,14 @@ error: "unconfigured"`` and is not alerted on. Results come from a background
 refresh, never from inside the request, so the first call after a restart returns
 ``{"pending": true}``.
 
+The same report has an ``llm`` list with every configured LLM engine: each enabled
+backend, OpenRouter, and the recommended LLM when it is a different server (a
+loopback address is skipped, it means the client's machine). Each engine is checked
+with ``GET <base_url>/models`` and reported with ``ok``, ``models``, ``latency_ms``
+and ``error``, never with a key. The Zabbix template discovers them and raises a
+HIGH trigger when an engine fails in two reports in a row. An engine stopped on
+purpose should be disabled in mcprack.
+
 The package ships a Zabbix 7.4 template in
 ``/usr/share/doc/mcprack/zabbix/template_mcprack.yaml``: **MCPrack by HTTP**
 (health, per-server discovery with status, tools, latency and last error, triggers
