@@ -143,6 +143,7 @@ Contents
    howto/connect-multiflexi-llm
    howto/web-chat
    howto/llm-gateway
+   howto/training-mode
    howto/skills
    howto/enable-oauth
    howto/manage-with-ai-agent
