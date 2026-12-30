@@ -9,6 +9,22 @@ mcprack-sync-claude
 Keeps the MCP configuration of **Claude Desktop** — and optionally **Claude Code** —
 up to date from a mcprack catalog. Built on :doc:`mcprack-client`.
 
+Server groups
+-------------
+
+Only the server groups you choose are registered in the client, one entry
+``mcprack-<group>`` per group. Create groups at ``<mcprack>/groups``.
+This needs ``mcprack-client`` 1.8.0 or newer and a current mcprack.
+
+.. code-block:: bash
+
+   mcprack-sync-claude sync                 # asks which groups, then for confirmation
+   mcprack-sync-claude sync --group NAME    # no questions; repeatable
+
+The choice is remembered. Unattended runs use it and never add a group by
+themselves; without a confirmed choice they change nothing. After a sync in a
+terminal you are offered the hourly systemd user timer.
+
 Install and set up
 ------------------
 
