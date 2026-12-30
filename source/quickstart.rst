@@ -51,6 +51,8 @@ before they can use the admin area (:doc:`security/two-factor`).
 
 1. Open *MCP servers*, switch *Filesystem MCP Server* to *Subscribe* (it is saved immediately). If the
    administrator has not allowed access, open its card and request access.
+   Under each name the list says what the server is for; hover over the name
+   to see its technical name.
 2. Return to the overview. It shows the aggregate URL and the servers available
    through it.
 3. Create an API token with the scope ``proxy:access`` (user menu → API tokens).

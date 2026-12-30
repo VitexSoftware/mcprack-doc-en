@@ -160,7 +160,7 @@ What changes for existing installations:
 
 - **Server access is now explicit.** ``STRICT_SERVER_PERMISSIONS`` is ``true`` by
   default. The migration grants every existing user the servers that are enabled
-  at that moment, so nobody loses access; new servers and new users need a grant.
+  at that moment, so nobody loses access; new users need a grant (new servers are granted to existing users).
 - **Administrators are asked for two-factor authentication** the first time they
   open the admin area (:doc:`security/two-factor`). Set
   ``MFA_REQUIRED_FOR_ADMINS=false`` to postpone it on a trusted network.

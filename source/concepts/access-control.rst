@@ -28,6 +28,15 @@ cards and request permission. This matters because an LDAP account is created on
 first login for anybody the directory authenticates. Set it to
 ``false`` only on a trusted network where everybody may use everything.
 
+New servers
+-----------
+
+A server an administrator registers or installs (admin area, REST API,
+``mcprack server create``) is allowed for every user existing at that moment, so
+it can be used right away. Users still subscribe to it themselves. Deny it per
+user to restrict it; updating the server does not change permissions. Accounts
+created later are granted access as usual.
+
 Requesting access
 -----------------
 
