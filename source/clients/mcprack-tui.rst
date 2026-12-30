@@ -154,7 +154,14 @@ with the selected model. Check several rows (``Space``) and choose *Chat all* (o
 prompt. Chatting needs the ``llm:access`` scope.
 
 Answers are formatted from Markdown; ``F4`` switches to the source and back. The
-status row tells how long you waited. *LLM → Saved chats* reopens or deletes
+name above a message tells when it was sent or arrived and how long you waited.
+When the server tells the context size of the model, a bar in the status row
+shows how much of it the conversation takes; ``~`` marks an estimate.
+
+Write ``/name`` in a message to call an Agent Skill enabled for you, or just
+``/`` to list them. A called skill stays with the conversation, at most five.
+
+*LLM → Saved chats* reopens or deletes
 conversations. They are stored on your computer, separately for each instance,
 and are not the history of the web chat.
 
@@ -170,15 +177,38 @@ groups. You create groups on the *Groups* page of the web interface.
    ``/api/v1/chat`` endpoints, and a token with ``chat:access``. An older server
    offers neither, and its web page cannot issue such a token.
 
-A tool never runs by itself. The application shows the call and its arguments
-with the buttons *Allow*, *Always*, *Deny* and *Stop*. *Always* applies to that
-tool in that window and is not offered for a destructive tool. The answer then
-arrives at once, not word by word.
+Choosing a group asks the server to start its servers. The status row shows the
+progress, for example ``MCP 1/3``, and lists those which failed.
+
+A tool never runs by itself. A panel replaces the input and shows the call and its
+arguments, in red for a destructive tool, with the buttons *Allow*, *Always*,
+*Deny* and *Stop*. *Deny* has the focus and only ``Space`` presses it, so an
+``Enter`` typed into the message approves nothing. *Always* applies to that tool
+in that window and is not offered for a destructive tool. The answer then arrives
+at once, not word by word.
 
 .. warning::
 
    The approval is asked by the application. The server runs whatever a token
    with ``chat:access`` sends it, so protect that token.
+
+Local MCP servers
+^^^^^^^^^^^^^^^^^
+
+*LLM → Local MCP servers* adds, edits and tests servers which the application
+starts on your computer and talks to over stdio. Choose them for a chat with
+*Local*. A chat uses either a server group or local servers, not both.
+
+The placeholders ``{OUTPUT}`` (folder for the files of the chat), ``{MODEL}`` and
+``{CHAT}`` work in the directory, arguments and environment of a server. An
+installed ``mcp-server-filesystem`` is offered without configuration. Tools ask
+before they run; *run without asking* applies only to tools which the server
+marks as not destructive.
+
+.. warning::
+
+   A local server runs with your rights, it is not a sandbox. A writing tool
+   which is not marked as destructive may still overwrite a file.
 
 Compare models and agents
 -------------------------
@@ -189,7 +219,9 @@ Shared prompt
 *LLM → Shared prompt* sends the same text to every checked chat and agent window.
 With *Chats one after another* (on by default) a chat gets the prompt when the
 previous one has answered. *Reset* starts the checked windows again, after a
-confirmation.
+confirmation. The *MCP* box sets the local servers or a group for the checked
+chats. With *Save results* (on by default) every answer and its files are saved as
+soon as the chat finishes.
 
 Every sending is recorded. In *Results* you rate each attempt, summarise the
 ratings by model or agent, and export Markdown or CSV. For an agent, enter its

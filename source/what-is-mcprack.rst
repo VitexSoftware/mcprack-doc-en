@@ -49,6 +49,26 @@ Who uses what
      - Install the package, configure ``/etc/mcprack/env``, put a reverse proxy in
        front, monitor the service
 
+Working from a terminal
+-----------------------
+
+:doc:`mcprack-tui <clients/mcprack-tui>` is a keyboard driven application which
+controls a local or remote instance over the :doc:`REST API
+<reference/rest-api>`. With it you can:
+
+- **use the instance**: browse the catalog, subscribe, request access, configure
+  servers and private instances, manage Agent Skills and API tokens, and save a
+  client configuration;
+- **administer it**: servers, users and permissions, access requests, templates,
+  LLM models, backends and usage, and the audit log;
+- **chat with models** in several windows, with Agent Skills and with MCP tools
+  of a server group or of servers running on your computer, each tool call
+  approved by you;
+- **compare models and agents**: one prompt for many windows, a model benchmark,
+  ratings and exports;
+- **run AI agents** such as Claude Code, Codex or Cline in terminal windows,
+  configured by the installed sync tools.
+
 What mcprack is not
 -------------------
 

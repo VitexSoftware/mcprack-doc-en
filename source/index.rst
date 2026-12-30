@@ -59,6 +59,9 @@ Key Features
 - **Web chat and LLM gateway**: talk to a configured model in the browser with
   your servers as tools (see :doc:`howto/web-chat`), or point any agent at the
   OpenAI-compatible gateway with a personal key (see :doc:`howto/llm-gateway`).
+- **Terminal application**: :doc:`clients/mcprack-tui` controls an instance from
+  the keyboard, chats with models and MCP tools, compares models and runs AI
+  agents.
 - **AI-agent management**: a selectable ``mcprack-management`` catalog server
   exposes self-service and administrative operations inside the user's aggregate
   endpoint, within the account role.
