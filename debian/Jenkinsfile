@@ -5,9 +5,10 @@
 String[] distributions = [
     'debian:bookworm',
     'debian:trixie',
-    // 'debian:forky', // Disabled: unstable/research-only; re-enable once dependencies exist.
+    'debian:forky',
     // 'ubuntu:jammy', // Reason: TemplateNotFound('layout/default.html')
-    'ubuntu:noble'
+    'ubuntu:noble',
+    'ubuntu:resolute',
 ]
 
 String vendor = 'vitexsoftware'
