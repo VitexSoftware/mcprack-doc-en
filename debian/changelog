@@ -1,5 +1,6 @@
 mcprack-doc-en (1.7.1) UNRELEASED; urgency=medium
 
+  * mcprack-doc: AppStream metadata and icon (the Czech book without a flag).
   * Page about mcprack-tui (vitex#374).
   * Agent Skills how-to (vitex#348).
   * Initial documentation project for mcprack, mcprack-client, the
