@@ -63,6 +63,9 @@ Users
      - Allow or block sign-in (disabling also stops their MCP processes)
    * - ``user passwd``
      - Reset a local password
+   * - ``user starter-group USER`` / ``--all``
+     - Give existing accounts the **MCPRack** group with ``mcprack-management``
+       (new accounts get it by themselves; an explicit deny is kept)
    * - ``user revoke-tokens USER``
      - Kill proxy URLs, API tokens and OAuth tokens; stop their processes
    * - ``user mfa-status USER`` / ``mfa-reset USER``

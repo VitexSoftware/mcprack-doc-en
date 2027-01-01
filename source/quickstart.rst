@@ -74,10 +74,13 @@ The exact commands for your servers are shown on the *Client configuration* page
 
    Overview: the aggregate URL and your servers
 
-To let an AI agent manage mcprack itself, enable OAuth and add the
-``mcprack-management`` entry displayed on the overview page. The agent can then
-subscribe to servers and maintain your personal server configuration through
-the authenticated control endpoint. See :doc:`howto/manage-with-ai-agent`.
+To let an AI agent manage mcprack itself, enable OAuth. Every new account then
+has a server group **MCPRack** with the ``mcprack-management`` server: connect
+the agent to the group URL shown on the *Server groups* page. The agent can then
+subscribe to servers and maintain your groups and personal server configuration.
+An administrator gives accounts created earlier the same group with
+``sudo mcprack user starter-group --all``. See
+:doc:`howto/manage-with-ai-agent`.
 
 4. Check it
 -----------

@@ -36,10 +36,17 @@ instead of through the aggregate, is:
    https://mcprack.example.com/mcp/management
 
 When OAuth is enabled, mcprack creates the built-in ``mcprack-management``
-catalog entry if it does not already exist. A normal user needs an
-administrator permission row before that server can be selected in
-strict-permission mode. It is not added as a separate entry to every generated
-configuration.
+catalog entry if it does not already exist. New accounts get it ready to use
+(see below); any other account needs an administrator permission row in
+strict-permission mode and has to select it like other servers. It is not added
+as a separate entry to every generated configuration.
+
+Every new account, administrators included, has the server subscribed and a
+private group **MCPRack** containing it: connect the agent to the group URL on
+the *Server groups* page. A server the agent subscribes to appears at that URL
+once the agent also adds it to the group. Accounts created before this feature
+get the group with ``sudo mcprack user starter-group --all``; an account that
+was explicitly denied the server is skipped.
 
 Requested scopes
 ----------------
