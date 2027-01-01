@@ -63,3 +63,9 @@ Automatic updates
    systemctl --user enable --now mcprack-sync-claude.timer
 
 The timer runs two minutes after boot and then hourly.
+
+Windows
+-------
+
+On Windows see the *Windows* section of :doc:`mcprack-client`.
+Configuration: ``%APPDATA%\Claude\claude_desktop_config.json``, ``%LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude\claude_desktop_config.json``, ``%USERPROFILE%\.claude.json``

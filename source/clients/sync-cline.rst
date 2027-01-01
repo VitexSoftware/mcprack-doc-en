@@ -128,3 +128,9 @@ Without the sync tool
 
    cline mcp add mcprack '<your aggregate URL>' --transport streamableHttp --yes
    cline auth -p openai-compatible -b http://10.11.182.105:8080/v1 -m /var/lib/llm/Qwen3.5-9B-Q6_K.gguf -k none
+
+Windows
+-------
+
+On Windows see the *Windows* section of :doc:`mcprack-client`.
+Configuration: ``%USERPROFILE%\.cline\data\settings\``

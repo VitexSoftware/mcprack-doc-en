@@ -43,3 +43,9 @@ This needs ``mcprack-client`` 1.8.0 or newer and a current mcprack.
 The choice is remembered. Unattended runs use it and never add a group by
 themselves; without a confirmed choice they change nothing. After a sync in a
 terminal you are offered the hourly systemd user timer.
+
+Windows
+-------
+
+On Windows see the *Windows* section of :doc:`mcprack-client`.
+Configuration: ``%APPDATA%\Code\User\mcp.json``

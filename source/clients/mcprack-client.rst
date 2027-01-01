@@ -98,3 +98,28 @@ Exit status
      - Missing settings
    * - 3
      - The answer was refused by validation; nothing was written
+
+Windows
+-------
+
+On Windows the ``mcprack-sync-*`` tools are installed from PyPI with ``uv``. First, in PowerShell:
+
+.. code-block:: powershell
+
+   winget install --id astral-sh.uv -e
+
+Then, in a new PowerShell window where ``uv`` is on ``PATH``:
+
+.. code-block:: powershell
+
+   uv tool install mcprack-sync-claude
+   uvx mcprack-sync-claude configure --url https://mcprack.example.com
+   uvx mcprack-sync-claude sync
+
+``configure`` asks for a personal API token. A ``sync`` run in a terminal offers an hourly scheduled task; remove it with:
+
+.. code-block:: powershell
+
+   schtasks /Delete /TN mcprack-sync-claude /F
+
+The tool settings are in ``%USERPROFILE%\.config\mcprack\client.env``. The files are protected by the permissions of your user profile.
