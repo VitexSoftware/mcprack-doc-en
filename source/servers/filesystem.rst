@@ -51,7 +51,12 @@ The companion package presets ``FS_ROOT={MCPRACK_CHAT_FILES}`` and
 ``FS_READONLY=false`` unless the administrator configured ``FS_ROOT``. Each user
 then works only with the files of their own web chats, one folder per chat. The
 model reads the attachments, and files it writes into the chat's folder are
-offered for download in the chat.
+offered for download in the chat; sound files can also be played there.
+
+A tool call of any server using ``{MCPRACK_CHAT_FILES}`` may write outside the
+chat folders, for example a music generator whose output directory is that
+macro. Such new files are added to the current chat (mcprack 1.15 and newer),
+so a saved chat keeps them.
 
 - The user's quota does not stop such writes; the model is only warned.
 - Files outside a saved chat are deleted after ``CHAT_ARTIFACT_TTL_SECONDS``.
