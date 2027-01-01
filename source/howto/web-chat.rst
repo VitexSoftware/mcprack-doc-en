@@ -38,6 +38,19 @@ Servers and groups
 - Each group is also an MCP endpoint of its own for other agents:
   ``/proxy/mcp/aggregate/p/<group id>`` (see :doc:`connect-other-clients`).
 
+Test a server from its page
+---------------------------
+
+- A server's page lists the server groups that contain it (marked *Inactive*
+  when you do not subscribe to the server), and **Create group** makes a new
+  private group with this server.
+- When a local LLM is available and you subscribe to the server, **New test
+  chat** opens a chat with that model and only this server and sends a
+  diagnostic prompt. Approve the tool call as usual.
+- Under the final answer the chat itself says **Verified** when a tool of the
+  server really returned a result, otherwise **Not verified**, whatever the
+  model claims.
+
 Context, cost and commands
 --------------------------
 
