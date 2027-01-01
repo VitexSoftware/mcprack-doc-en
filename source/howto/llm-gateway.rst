@@ -450,3 +450,18 @@ gateway (then priced with ``CHAT_PRICE_*``).
 
 Price list over the REST API: ``GET``/``POST /api/v1/admin/llm/models``,
 ``PUT``/``PATCH``/``DELETE /api/v1/admin/llm/models/<alias>``.
+
+Billing image and video generation
+----------------------------------
+
+With **Price per GPU second (USD)** set on a server (Admin → Servers → edit,
+or ``price_gpu_second`` in ``PUT /api/v1/admin/servers/<id>``), generation is
+charged by the run time of the job. The server has to report that time in the
+tool result, as ``mcp-server-invokeai`` does; other servers stay free. The
+charges appear in the same reports as LLM usage, with the time in
+``gpu_seconds``.
+
+Each job is billed once, at the price valid when it was queued. Failed and
+canceled jobs are not billed. Jobs whose result nobody fetched are collected by
+``mcprack billing settle`` (the ``mcprack.billing-settle.timer`` unit). A user
+who points a private instance at their own InvokeAI is charged there as well.
